@@ -1,0 +1,85 @@
+{
+  "project": "Claim-to-Evidence Auditor",
+  "data_type": "fully synthetic",
+  "claim_count": 120,
+  "reference_count": 30,
+  "development_claims": 30,
+  "evaluation_claims": 90,
+  "selected_threshold": 0.45,
+  "evaluation_metrics": {
+    "n": 90,
+    "true_positive": 41,
+    "false_positive": 4,
+    "false_negative": 5,
+    "true_negative": 40,
+    "accuracy": 0.9,
+    "precision": 0.9111111111111111,
+    "recall": 0.8913043478260869,
+    "specificity": 0.9090909090909091,
+    "f1": 0.9010989010989011,
+    "balanced_accuracy": 0.900197628458498
+  },
+  "false_positive_count": 4,
+  "false_negative_count": 5,
+  "review_queue_count": 45,
+  "identifier_problems_detected": 7,
+  "planted_identifier_errors": 5,
+  "scenario_performance": {
+    "contradictory_direction": {
+      "n": 5,
+      "correct": 5,
+      "accuracy": 1.0
+    },
+    "identifier_mismatch": {
+      "n": 5,
+      "correct": 5,
+      "accuracy": 1.0
+    },
+    "overstated_effect": {
+      "n": 7,
+      "correct": 7,
+      "accuracy": 1.0
+    },
+    "supported_direct": {
+      "n": 28,
+      "correct": 26,
+      "accuracy": 0.9285714285714286
+    },
+    "supported_multi_citation": {
+      "n": 6,
+      "correct": 6,
+      "accuracy": 1.0
+    },
+    "supported_paraphrase": {
+      "n": 12,
+      "correct": 9,
+      "accuracy": 0.75
+    },
+    "unsupported_no_citation": {
+      "n": 6,
+      "correct": 6,
+      "accuracy": 1.0
+    },
+    "wrong_intervention": {
+      "n": 7,
+      "correct": 5,
+      "accuracy": 0.7142857142857143
+    },
+    "wrong_outcome": {
+      "n": 7,
+      "correct": 5,
+      "accuracy": 0.7142857142857143
+    },
+    "wrong_population": {
+      "n": 7,
+      "correct": 7,
+      "accuracy": 1.0
+    }
+  },
+  "governance": {
+    "human_final_authority": true,
+    "automatic_manuscript_edits": false,
+    "automatic_accusations_of_fabrication": false,
+    "offline_registry_only": true
+  }
+}

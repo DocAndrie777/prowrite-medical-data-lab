@@ -1,0 +1,45 @@
+{
+  "dataset_name": "Claim-to-Evidence Auditor synthetic benchmark",
+  "version": "1.0.0",
+  "generated_by": "scripts/generate_claim_auditor_data.py",
+  "provenance": "Fully synthetic; no patient, client, or copyrighted manuscript data.",
+  "doi_notice": "The 10.99999/prowrite.ceta.* strings are synthetic local test identifiers. Registry checks use offline_doi_registry.csv and do not assert registration in the global DOI system.",
+  "reference_count": 30,
+  "claim_count": 120,
+  "split_counts": {
+    "development": 30,
+    "evaluation": 90
+  },
+  "scenario_counts": {
+    "development": {
+      "supported_direct": 10,
+      "supported_paraphrase": 5,
+      "wrong_population": 3,
+      "wrong_intervention": 3,
+      "wrong_outcome": 3,
+      "overstated_effect": 2,
+      "contradictory_direction": 2,
+      "unsupported_no_citation": 1,
+      "identifier_mismatch": 1
+    },
+    "evaluation": {
+      "supported_direct": 28,
+      "supported_paraphrase": 12,
+      "supported_multi_citation": 6,
+      "wrong_population": 7,
+      "wrong_intervention": 7,
+      "wrong_outcome": 7,
+      "overstated_effect": 7,
+      "contradictory_direction": 5,
+      "unsupported_no_citation": 6,
+      "identifier_mismatch": 5
+    }
+  },
+  "planted_identifier_errors": 5,
+  "files": {
+    "offline_doi_registry.csv": "e33a00d67a9cff35b0c4c170546f3cfc15b3297a0343a0c0062f760cfd9d9e75",
+    "synthetic_references.csv": "6df10dce19a96a9f6391a954a5bd54d5fdc0281c94d456458985cf1b0271a59b",
+    "annotated_claims.csv": "b7d31c6a87b034c925f72bf771d0c1e4ab4358690b13e27602ccb61b21d86196",
+    "synthetic_manuscript_excerpt.md": "3d7d2935ce3fbc1ee5a38ddffee192dde34f54f17c4109e529cce4e54cc0dca0"
+  }
+}

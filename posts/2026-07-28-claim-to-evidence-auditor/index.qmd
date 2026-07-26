@@ -1,0 +1,302 @@
+---
+title: "Claim-to-Evidence Auditor"
+subtitle: "Map manuscript claims to references, check identifiers, and expose citation–claim mismatches"
+description: "A reproducible synthetic benchmark for auditing claim support, DOI-like identifiers, false positives, false negatives, and human-review queues."
+date: 2026-07-28
+date-modified: 2026-07-26
+reviewed-date: null
+draft: true
+categories:
+  - responsible AI
+  - research integrity
+  - evidence synthesis
+  - reproducibility
+image-alt: "A manuscript claim is connected to reference cards through an evidence audit, with unsupported and uncertain links routed to human review."
+jupyter: python3
+---
+
+::: {.callout-warning}
+**Release status — Human review pending.**
+
+Material automation assisted this draft. It must not be treated as an approved
+public analytical release until the human checklist is complete.
+:::
+
+## The workflow question
+
+Polished writing is not the same as supported writing. A sentence can sound
+confident while its citation is missing, malformed, attached to the wrong
+article, or describing a different population, intervention, outcome, direction,
+or effect size.
+
+This demonstration asks:
+
+> Can a deterministic audit tool map manuscript claims to references, validate
+> identifier and metadata signals, flag likely evidence mismatches, and make its
+> own errors visible without replacing human verification?
+
+::: {.callout-important}
+## Safety boundary
+
+All claims, references, annotations, DOI-like strings, and performance results
+are synthetic. `SUPPORTED` means only that the teaching baseline cleared its
+limited checks. `NEEDS_REVIEW` is not an allegation of fabrication. The tool
+never edits a manuscript or removes a reference.
+:::
+
+## 1. Build an annotated benchmark
+
+The benchmark contains:
+
+- 30 development claims used only to choose a score threshold;
+- 90 held-out evaluation claims;
+- 30 synthetic references;
+- five deliberately planted identifier problems; and
+- supported, paraphrased, mismatched, contradictory, overstated, uncited, and
+  identifier-error scenarios.
+
+- [Annotated claims](../../data/claim_auditor/annotated_claims.csv)
+- [Synthetic references](../../data/claim_auditor/synthetic_references.csv)
+- [Dataset manifest](../../data/claim_auditor/dataset_manifest.json)
+- [Evidence-package guide](../../data/claim_auditor/README.md)
+
+```{python}
+#| label: reproduce
+
+import csv
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd()
+DATA_DIR = ROOT / "data" / "claim_auditor"
+
+subprocess.run(
+    [sys.executable, "scripts/generate_claim_auditor_data.py"],
+    check=True,
+)
+subprocess.run(
+    [sys.executable, "scripts/claim_to_evidence_auditor.py"],
+    check=True,
+)
+
+summary = json.loads((DATA_DIR / "summary.json").read_text(encoding="utf-8"))
+```
+
+The `10.99999/prowrite.ceta.*` strings are local synthetic test identifiers.
+The offline registry is a deterministic fixture, not a claim that those strings
+are registered in the global DOI system.
+
+## 2. Audit reference identifiers before claim support
+
+```{python}
+#| label: identifier-audit
+#| output: asis
+
+with (DATA_DIR / "reference_identifier_audit.csv").open(
+    newline="",
+    encoding="utf-8",
+) as stream:
+    identifier_rows = list(csv.DictReader(stream))
+
+flagged = [
+    row for row in identifier_rows if row["identifier_status"] == "NEEDS_REVIEW"
+]
+
+print("| Reference | DOI display | Audit issues |")
+print("|---|---|---|")
+for row in flagged:
+    print(
+        f"| `{row['reference_id']}` "
+        f"| `{row['doi_display'] or '[missing]'}` "
+        f"| {row['identifier_issues'].replace(';', ', ')} |"
+    )
+```
+
+The tool normalizes DOI URLs and prefixes, checks basic syntax, detects
+duplicates, performs an offline registry lookup, and compares registered title
+metadata with the manuscript reference title. Duplicate identifiers can flag
+both the correct record and the conflicting record; that conservative behavior
+creates visible false negatives rather than silently clearing a collision.
+
+## 3. Measure held-out claim-support accuracy
+
+```{python}
+#| label: performance
+#| output: asis
+
+metrics = summary["evaluation_metrics"]
+
+print("| Metric | Held-out result |")
+print("|---|---:|")
+for label, key in (
+    ("Accuracy", "accuracy"),
+    ("Precision", "precision"),
+    ("Recall", "recall"),
+    ("Specificity", "specificity"),
+    ("F1", "f1"),
+):
+    print(f"| {label} | {metrics[key]:.1%} |")
+print(f"| False positives | {metrics['false_positive']} |")
+print(f"| False negatives | {metrics['false_negative']} |")
+```
+
+The threshold is selected on the 30 development examples. The 90 evaluation
+labels remain held out until final scoring. The benchmark therefore reports
+what the fixed rules miss rather than tuning against the answer key.
+
+- [Threshold selection](../../data/claim_auditor/threshold_selection.csv)
+- [Complete claim audit](../../data/claim_auditor/claim_audit_results.csv)
+- [Machine-readable summary](../../data/claim_auditor/summary.json)
+
+## 4. Inspect false positives
+
+A false positive is particularly important here: the tool clears a claim that
+the annotation says needs human review.
+
+```{python}
+#| label: false-positives
+#| output: asis
+
+with (DATA_DIR / "false_positives.csv").open(
+    newline="",
+    encoding="utf-8",
+) as stream:
+    false_positives = list(csv.DictReader(stream))
+
+print(f"**Held-out false positives: {len(false_positives)}**")
+print()
+print("| Claim | Scenario | Why the tool was fooled |")
+print("|---|---|---|")
+for row in false_positives:
+    print(
+        f"| `{row['claim_id']}` "
+        f"| {row['scenario']} "
+        f"| {row['annotation_rationale']} |"
+    )
+```
+
+The planted hard cases replace a specific intervention or outcome with generic
+language while preserving most surrounding words. High overlap can therefore
+look persuasive even when the claim–citation relationship is wrong.
+
+## 5. Inspect false negatives
+
+```{python}
+#| label: false-negatives
+#| output: asis
+
+with (DATA_DIR / "false_negatives.csv").open(
+    newline="",
+    encoding="utf-8",
+) as stream:
+    false_negatives = list(csv.DictReader(stream))
+
+print(f"**Held-out false negatives: {len(false_negatives)}**")
+print()
+print("| Claim | Scenario | Why human review is needed |")
+print("|---|---|---|")
+for row in false_negatives:
+    print(
+        f"| `{row['claim_id']}` "
+        f"| {row['scenario']} "
+        f"| {row['audit_rationale']} |"
+    )
+```
+
+Vague but legitimate paraphrases can remove the vocabulary that deterministic
+matching expects. Duplicate-identifier collisions can also cause conservative
+flags on an otherwise valid reference. These are reasons to review the queue,
+not reasons to weaken controls silently.
+
+- [False positives](../../data/claim_auditor/false_positives.csv)
+- [False negatives](../../data/claim_auditor/false_negatives.csv)
+- [Human-review queue](../../data/claim_auditor/human_review_queue.csv)
+- [Evidence-audit report](../../data/claim_auditor/evidence_audit_report.md)
+
+## 6. Keep the human as final verifier
+
+The tool can answer narrow mechanical questions:
+
+- Is a citation attached?
+- Does the reference identifier have plausible DOI syntax?
+- Does the identifier map to the expected metadata in the selected registry?
+- Do structured evidence dimensions and numerical values appear aligned?
+- Which claims deserve priority review?
+
+It cannot decide whether a paraphrase is scientifically fair, whether the
+source is methodologically credible, whether a result is clinically important,
+or whether a correction should be made. Those decisions require the cited
+article, relevant context, and accountable subject-matter judgment.
+
+## 7. Validate the evidence package
+
+```{python}
+#| label: automated-tests
+
+test_run = subprocess.run(
+    [
+        sys.executable,
+        "-m",
+        "unittest",
+        "tests/test_claim_to_evidence_auditor.py",
+        "-v",
+    ],
+    check=True,
+    capture_output=True,
+    text=True,
+)
+print(test_run.stderr.strip() or test_run.stdout.strip())
+```
+
+The tests verify deterministic generation, split isolation, identifier
+problems, annotation visibility, held-out metrics, false-positive and
+false-negative exports, review-queue consistency, and human final authority.
+
+## 8. Evidence-based design choices
+
+The [DOI Handbook](https://www.doi.org/doi-handbook/html/) explains DOI name
+syntax, metadata, and resolution. The
+[Crossref REST API documentation](https://support.crossref.org/hc/en-us/articles/214320426-REST-API)
+shows how DOI metadata can be retrieved in a production extension. This
+teaching implementation stays offline so that tests remain stable.
+
+Peer-reviewed research has documented fabricated and erroneous references in
+AI-generated writing. A 2024
+[ACL study](https://aclanthology.org/2024.findings-eacl.62/) used hallucinated
+references as a measurable case of language-model hallucination. A separate
+[citation audit](https://pmc.ncbi.nlm.nih.gov/articles/PMC10484980/) found both
+fabricated references and substantive errors among real references produced by
+earlier ChatGPT systems.
+
+The software response is not to trust a different model blindly. It is to make
+identifiers, metadata, claim mappings, audit decisions, benchmark errors, and
+human escalation visible.
+
+## 9. What this proves—and what it does not
+
+This project proves that claim-to-reference auditing can be made reproducible,
+testable, and inspectable. It does not prove that simple rules can validate a
+real manuscript.
+
+A production workflow would additionally need:
+
+- secure ingestion of authorized manuscripts and reference libraries;
+- live DOI and bibliographic-service lookups with caching and provenance;
+- full-text extraction with page-level evidence links;
+- specialty-specific terminology and negation handling;
+- duplicate and retraction checks;
+- versioned rules, models, and thresholds;
+- reviewer feedback with documented overrides; and
+- explicit safeguards against treating an automated flag as misconduct.
+
+## Disclosure
+
+Material automation assisted this draft. Generative AI supported structure,
+code drafting, synthetic-text generation, image generation, and language
+refinement. AI is not an author. Human review is pending, and no claim should be
+publicly attributed to Andrie Udal until he independently verifies the code,
+annotations, outputs, limitations, wording, and release decision.
+
+No patient or client data were used.

@@ -36,6 +36,8 @@ jobs:
           python scripts/health_data_workflow_doctor.py
           python scripts/generate_screening_copilot_data.py
           python scripts/systematic_review_screening_copilot.py
+          python scripts/generate_claim_auditor_data.py
+          python scripts/claim_to_evidence_auditor.py
 
       - name: Require committed files to be reproducible
         run: git diff --exit-code -- data/

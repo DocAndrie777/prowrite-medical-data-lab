@@ -9,6 +9,7 @@ This directory is the publication-ready source for Channel 6 of the ProWrite Sev
 - Public source repository: <https://github.com/DocAndrie777/prowrite-medical-data-lab>
 - **Health-Data Workflow Doctor** was reviewed and approved on 2026-07-26.
 - **Systematic-Review Screening Copilot** is a draft pending human review.
+- **Claim-to-Evidence Auditor** is a draft pending human review.
 - **Why a p-value is not enough** remains a prepublication draft and is
   excluded from production builds.
 - GitHub Pages deployment remains guarded until the one-time destination setup
@@ -48,7 +49,8 @@ Never publish client datasets, patient-level identifiers, confidential codebooks
 ├── posts/                      Technical notebooks
 ├── data/                       Synthetic data and data dictionary
 │   ├── workflow_doctor/        Dirty/clean registry, rules, audit, quarantine, reports
-│   └── screening_copilot/      Synthetic abstracts, decisions, queues, metrics, reports
+│   ├── screening_copilot/      Synthetic abstracts, decisions, queues, metrics, reports
+│   └── claim_auditor/           Synthetic claims, references, identifiers, audits, errors
 ├── scripts/                    Deterministic generation and validation
 ├── tests/                      Automated data, metric, safety, and release checks
 ├── .github/workflows/          Validation and publishing automation
@@ -67,6 +69,8 @@ python3 scripts/generate_workflow_doctor_data.py
 python3 scripts/health_data_workflow_doctor.py
 python3 scripts/generate_screening_copilot_data.py
 python3 scripts/systematic_review_screening_copilot.py
+python3 scripts/generate_claim_auditor_data.py
+python3 scripts/claim_to_evidence_auditor.py
 python3 scripts/verify_reproducibility.py
 python3 -m unittest discover -s tests -v
 python3 scripts/check_release_metadata.py
