@@ -1,0 +1,23 @@
+{
+  "calibration_records": 40,
+  "evaluation_edge_cases": 75,
+  "evaluation_excluded": 144,
+  "evaluation_included": 36,
+  "evaluation_records": 180,
+  "evaluation_scenarios": {
+    "animal_or_lab": 9,
+    "eligible_edge": 12,
+    "eligible_standard": 24,
+    "protocol_only": 18,
+    "short_duration": 18,
+    "wrong_comparator": 9,
+    "wrong_design": 24,
+    "wrong_intervention": 24,
+    "wrong_outcome": 18,
+    "wrong_population": 24
+  },
+  "intended_use": "Education and workflow benchmarking only; not a validated screening tool and not evidence for production performance.",
+  "seed": 20260727,
+  "synthetic_data": true,
+  "total_records": 220
+}

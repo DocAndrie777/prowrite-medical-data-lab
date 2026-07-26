@@ -1,0 +1,108 @@
+record_id,title,ai_probability_include,ai_recommendation,queue_reason,edge_case,gold_decision
+SR001,Connected Medication Log With Pharmacist Feedback for adults with type 2 diabetes: a randomized controlled trial,1.000000,include,eligibility safety cues,no,include
+SR002,Improving persistence with glucose-lowering tablets through interactive messages,0.001069,exclude,eligibility safety cues,yes,include
+SR003,Colour-Coded Pillbox for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR005,Connected messaging to support long-term tablet use in adult-onset hyperglycaemia,0.061884,include,model uncertainty; eligibility safety cues,yes,include
+SR006,Printed Medication Calendar for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR007,Weekly In-Person Counselling for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR008,Weekly In-Person Counselling for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR011,Colour-Coded Pillbox for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR012,Digital medication adherence support in adults with hypertension but no diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR014,Comparison of two digital adherence systems in type 2 diabetes,0.005296,exclude,eligibility safety cues,yes,exclude
+SR017,Use of a connected medication log with pharmacist feedback in type 2 diabetes: a before-and-after service evaluation,0.000000,exclude,eligibility safety cues,no,exclude
+SR018,Protocol for a randomized trial of a SMS dose-reminder service in type 2 diabetes,0.000000,exclude,report-status ambiguity,yes,exclude
+SR019,Protocol for a randomized trial of a smartphone medication-adherence programme in type 2 diabetes,0.000000,exclude,report-status ambiguity,yes,exclude
+SR021,Colour-Coded Pillbox for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR024,Digital medication adherence support in pregnant adults with gestational diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR025,Printed Medication Calendar for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR028,Digital medication adherence support in pregnant adults with gestational diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR031,Protocol for a randomized trial of a smartphone medication-adherence programme in type 2 diabetes,0.000000,exclude,report-status ambiguity,yes,exclude
+SR032,Connected Medication Log With Pharmacist Feedback for adults with type 2 diabetes: a randomized controlled trial,1.000000,include,eligibility safety cues,no,include
+SR033,Digital medication adherence support in pregnant adults with gestational diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR034,Digital medication adherence support in adolescents with type 1 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR035,Comparison of two digital adherence systems in type 2 diabetes,0.002609,exclude,eligibility safety cues,yes,exclude
+SR036,Digital medication adherence support in children using insulin pumps,0.000000,exclude,eligibility safety cues,no,exclude
+SR038,Short pilot of a connected medication log with pharmacist feedback in type 2 diabetes,0.000000,exclude,eligibility safety cues,yes,exclude
+SR039,A mobile dose diary for people treated for non-insulin-dependent diabetes,0.001729,exclude,eligibility safety cues,yes,include
+SR041,Digital medication adherence support in adults with hypertension but no diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR045,Group Education Without Digital Support for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR046,Improving persistence with glucose-lowering tablets through interactive messages,0.001069,exclude,eligibility safety cues,yes,include
+SR048,Protocol for a randomized trial of a SMS dose-reminder service in type 2 diabetes,0.000000,exclude,report-status ambiguity,yes,exclude
+SR049,A mobile dose diary for people treated for non-insulin-dependent diabetes,0.001729,exclude,eligibility safety cues,yes,include
+SR050,Protocol for a randomized trial of a web-based adherence coaching platform in type 2 diabetes,0.000000,exclude,report-status ambiguity,yes,exclude
+SR051,Short pilot of a connected medication log with pharmacist feedback in type 2 diabetes,0.000000,exclude,eligibility safety cues,yes,exclude
+SR052,Digital medication adherence support in adolescents with type 1 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR056,Weekly In-Person Counselling for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR059,Weekly In-Person Counselling for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR060,Digital medication adherence support in children using insulin pumps,0.000000,exclude,eligibility safety cues,no,exclude
+SR061,Protocol for a randomized trial of a SMS dose-reminder service in type 2 diabetes,0.000000,exclude,report-status ambiguity,yes,exclude
+SR063,Comparison of two digital adherence systems in type 2 diabetes,0.143162,include,model uncertainty; eligibility safety cues,yes,exclude
+SR065,Digital medication adherence support in adolescents with type 1 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR066,Short pilot of a connected medication log with pharmacist feedback in type 2 diabetes,0.000000,exclude,eligibility safety cues,yes,exclude
+SR068,Protocol for a randomized trial of a smartphone medication-adherence programme in type 2 diabetes,0.000000,exclude,report-status ambiguity,yes,exclude
+SR070,Printed Medication Calendar for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR074,Digital medication adherence support in adolescents with type 1 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR077,Digital medication adherence support in adults with hypertension but no diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR079,Protocol for a randomized trial of a connected medication log with pharmacist feedback in type 2 diabetes,0.000000,exclude,eligibility safety cues; report-status ambiguity,yes,exclude
+SR080,A mobile dose diary for people treated for non-insulin-dependent diabetes,0.001729,exclude,eligibility safety cues,yes,include
+SR082,Use of a connected medication log with pharmacist feedback in type 2 diabetes: a before-and-after service evaluation,0.000000,exclude,eligibility safety cues,no,exclude
+SR084,Use of a connected medication log with pharmacist feedback in type 2 diabetes: a before-and-after service evaluation,0.000000,exclude,eligibility safety cues,no,exclude
+SR085,Protocol for a randomized trial of a smartphone medication-adherence programme in type 2 diabetes,0.000000,exclude,report-status ambiguity,yes,exclude
+SR086,Weekly In-Person Counselling for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR087,Colour-Coded Pillbox for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR088,Digital medication adherence support in pregnant adults with gestational diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR089,Comparison of two digital adherence systems in type 2 diabetes,0.046724,exclude,eligibility safety cues,yes,exclude
+SR090,Short pilot of a connected medication log with pharmacist feedback in type 2 diabetes,0.000000,exclude,eligibility safety cues,yes,exclude
+SR091,Connected Medication Log With Pharmacist Feedback for adults with type 2 diabetes: a randomized controlled trial,1.000000,include,eligibility safety cues,no,include
+SR092,Digital medication adherence support in adults with hypertension but no diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR093,Connected Medication Log With Pharmacist Feedback for adults with type 2 diabetes: a randomized controlled trial,1.000000,include,eligibility safety cues,no,include
+SR094,Colour-Coded Pillbox for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR096,Protocol for a randomized trial of a SMS dose-reminder service in type 2 diabetes,0.000000,exclude,report-status ambiguity,yes,exclude
+SR098,Comparison of two digital adherence systems in type 2 diabetes,0.002374,exclude,eligibility safety cues,yes,exclude
+SR102,Comparison of two digital adherence systems in type 2 diabetes,0.006732,exclude,eligibility safety cues,yes,exclude
+SR103,Printed Medication Calendar for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR104,Digital medication adherence support in pregnant adults with gestational diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR107,Connected Medication Log With Pharmacist Feedback and diabetes knowledge in type 2 diabetes,0.000000,exclude,eligibility safety cues,yes,exclude
+SR109,Connected Medication Log With Pharmacist Feedback and diabetes knowledge in type 2 diabetes,0.000000,exclude,eligibility safety cues,yes,exclude
+SR112,Use of a connected medication log with pharmacist feedback in type 2 diabetes: a before-and-after service evaluation,0.000000,exclude,eligibility safety cues,no,exclude
+SR114,Digital medication adherence support in pregnant adults with gestational diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR115,Connected Medication Log With Pharmacist Feedback and diabetes knowledge in type 2 diabetes,0.000000,exclude,eligibility safety cues,yes,exclude
+SR117,Group Education Without Digital Support for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR118,Protocol for a randomized trial of a web-based adherence coaching platform in type 2 diabetes,0.000000,exclude,report-status ambiguity,yes,exclude
+SR119,Protocol for a randomized trial of a web-based adherence coaching platform in type 2 diabetes,0.000000,exclude,report-status ambiguity,yes,exclude
+SR120,Group Education Without Digital Support for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR122,Group Education Without Digital Support for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR125,A mobile dose diary for people treated for non-insulin-dependent diabetes,0.001729,exclude,eligibility safety cues,yes,include
+SR126,Protocol for a randomized trial of a web-based adherence coaching platform in type 2 diabetes,0.000000,exclude,report-status ambiguity,yes,exclude
+SR130,Improving persistence with glucose-lowering tablets through interactive messages,0.001069,exclude,eligibility safety cues,yes,include
+SR131,Use of a connected medication log with pharmacist feedback in type 2 diabetes: a before-and-after service evaluation,0.000000,exclude,eligibility safety cues,no,exclude
+SR132,Protocol for a randomized trial of a connected medication log with pharmacist feedback in type 2 diabetes,0.000000,exclude,eligibility safety cues; report-status ambiguity,yes,exclude
+SR133,Digital medication adherence support in adults with hypertension but no diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR135,Digital medication adherence support in adolescents with type 1 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR136,Improving persistence with glucose-lowering tablets through interactive messages,0.001069,exclude,eligibility safety cues,yes,include
+SR137,Printed Medication Calendar for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR138,Use of a connected medication log with pharmacist feedback in type 2 diabetes: a before-and-after service evaluation,0.000000,exclude,eligibility safety cues,no,exclude
+SR141,Digital medication adherence support in adults with hypertension but no diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR143,Connected Medication Log With Pharmacist Feedback for adults with type 2 diabetes: a randomized controlled trial,1.000000,include,eligibility safety cues,no,include
+SR145,Protocol for a randomized trial of a smartphone medication-adherence programme in type 2 diabetes,0.000000,exclude,report-status ambiguity,yes,exclude
+SR146,Colour-Coded Pillbox for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR148,Group Education Without Digital Support for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR149,Digital medication adherence support in children using insulin pumps,0.000000,exclude,eligibility safety cues,no,exclude
+SR151,Weekly In-Person Counselling for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR153,Digital medication adherence support in adolescents with type 1 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR154,Comparison of two digital adherence systems in type 2 diabetes,0.000548,exclude,eligibility safety cues,yes,exclude
+SR155,Protocol for a randomized trial of a connected medication log with pharmacist feedback in type 2 diabetes,0.000000,exclude,eligibility safety cues; report-status ambiguity,yes,exclude
+SR156,Group Education Without Digital Support for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR159,Connected messaging to support long-term tablet use in adult-onset hyperglycaemia,0.061884,include,model uncertainty; eligibility safety cues,yes,include
+SR162,Protocol for a randomized trial of a connected medication log with pharmacist feedback in type 2 diabetes,0.000000,exclude,eligibility safety cues; report-status ambiguity,yes,exclude
+SR164,Connected Medication Log With Pharmacist Feedback and diabetes knowledge in type 2 diabetes,0.000000,exclude,eligibility safety cues,yes,exclude
+SR165,Printed Medication Calendar for medication adherence in type 2 diabetes,0.000000,exclude,eligibility safety cues,no,exclude
+SR167,Protocol for a randomized trial of a SMS dose-reminder service in type 2 diabetes,0.000000,exclude,report-status ambiguity,yes,exclude
+SR169,Comparison of two digital adherence systems in type 2 diabetes,0.003319,exclude,eligibility safety cues,yes,exclude
+SR171,Connected Medication Log With Pharmacist Feedback for adults with type 2 diabetes: a randomized controlled trial,1.000000,include,eligibility safety cues,no,include
+SR172,Digital medication adherence support in children using insulin pumps,0.000000,exclude,eligibility safety cues,no,exclude
+SR174,Digital medication adherence support in children using insulin pumps,0.000000,exclude,eligibility safety cues,no,exclude
+SR175,Digital medication adherence support in children using insulin pumps,0.000000,exclude,eligibility safety cues,no,exclude
+SR177,Connected messaging to support long-term tablet use in adult-onset hyperglycaemia,0.061884,include,model uncertainty; eligibility safety cues,yes,include
+SR178,Comparison of two digital adherence systems in type 2 diabetes,0.322407,include,model uncertainty; eligibility safety cues,yes,exclude
+SR179,Connected messaging to support long-term tablet use in adult-onset hyperglycaemia,0.061884,include,model uncertainty; eligibility safety cues,yes,include

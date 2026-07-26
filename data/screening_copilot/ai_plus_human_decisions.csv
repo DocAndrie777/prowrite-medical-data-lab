@@ -1,0 +1,181 @@
+record_id,gold_decision,ai_probability_include,ai_recommendation,secondary_review_required,queue_reason,primary_human_decision,secondary_human_decision,human_reviewers_agree,final_decision,human_override_of_ai
+SR001,include,1.000000,include,yes,eligibility safety cues,include,include,yes,include,no
+SR002,include,0.001069,exclude,yes,eligibility safety cues,include,include,yes,include,yes
+SR003,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR004,include,1.000000,include,no,,include,,yes,include,no
+SR005,include,0.061884,include,yes,model uncertainty; eligibility safety cues,include,exclude,no,include,no
+SR006,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR007,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR008,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR009,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR010,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR011,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR012,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR013,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR014,exclude,0.005296,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR015,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR016,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR017,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR018,exclude,0.000000,exclude,yes,report-status ambiguity,exclude,exclude,yes,exclude,no
+SR019,exclude,0.000000,exclude,yes,report-status ambiguity,exclude,exclude,yes,exclude,no
+SR020,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR021,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR022,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR023,include,1.000000,include,no,,include,,yes,include,no
+SR024,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR025,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR026,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR027,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR028,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR029,include,1.000000,include,no,,include,,yes,include,no
+SR030,include,1.000000,include,no,,include,,yes,include,no
+SR031,exclude,0.000000,exclude,yes,report-status ambiguity,exclude,exclude,yes,exclude,no
+SR032,include,1.000000,include,yes,eligibility safety cues,include,include,yes,include,no
+SR033,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR034,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR035,exclude,0.002609,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR036,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR037,exclude,0.000004,exclude,no,,exclude,,yes,exclude,no
+SR038,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR039,include,0.001729,exclude,yes,eligibility safety cues,include,include,yes,include,yes
+SR040,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR041,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR042,include,1.000000,include,no,,include,,yes,include,no
+SR043,exclude,0.000004,exclude,no,,exclude,,yes,exclude,no
+SR044,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR045,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR046,include,0.001069,exclude,yes,eligibility safety cues,include,include,yes,include,yes
+SR047,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR048,exclude,0.000000,exclude,yes,report-status ambiguity,exclude,exclude,yes,exclude,no
+SR049,include,0.001729,exclude,yes,eligibility safety cues,include,exclude,no,include,yes
+SR050,exclude,0.000000,exclude,yes,report-status ambiguity,exclude,exclude,yes,exclude,no
+SR051,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR052,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR053,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR054,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR055,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR056,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR057,include,1.000000,include,no,,include,,yes,include,no
+SR058,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR059,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR060,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR061,exclude,0.000000,exclude,yes,report-status ambiguity,exclude,exclude,yes,exclude,no
+SR062,include,1.000000,include,no,,include,,yes,include,no
+SR063,exclude,0.143162,include,yes,model uncertainty; eligibility safety cues,exclude,exclude,yes,exclude,yes
+SR064,include,1.000000,include,no,,include,,yes,include,no
+SR065,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR066,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR067,include,1.000000,include,no,,include,,yes,include,no
+SR068,exclude,0.000000,exclude,yes,report-status ambiguity,exclude,exclude,yes,exclude,no
+SR069,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR070,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR071,include,1.000000,include,no,,include,,yes,include,no
+SR072,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR073,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR074,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR075,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR076,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR077,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR078,exclude,0.000004,exclude,no,,exclude,,yes,exclude,no
+SR079,exclude,0.000000,exclude,yes,eligibility safety cues; report-status ambiguity,exclude,exclude,yes,exclude,no
+SR080,include,0.001729,exclude,yes,eligibility safety cues,include,include,yes,include,yes
+SR081,include,1.000000,include,no,,include,,yes,include,no
+SR082,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR083,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR084,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR085,exclude,0.000000,exclude,yes,report-status ambiguity,exclude,exclude,yes,exclude,no
+SR086,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR087,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR088,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR089,exclude,0.046724,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR090,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR091,include,1.000000,include,yes,eligibility safety cues,include,include,yes,include,no
+SR092,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR093,include,1.000000,include,yes,eligibility safety cues,include,include,yes,include,no
+SR094,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR095,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR096,exclude,0.000000,exclude,yes,report-status ambiguity,exclude,exclude,yes,exclude,no
+SR097,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR098,exclude,0.002374,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR099,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR100,include,1.000000,include,no,,include,,yes,include,no
+SR101,include,1.000000,include,no,,include,,yes,include,no
+SR102,exclude,0.006732,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR103,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR104,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR105,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR106,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR107,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR108,include,1.000000,include,no,,include,,yes,include,no
+SR109,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR110,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR111,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR112,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR113,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR114,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR115,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR116,exclude,0.000004,exclude,no,,exclude,,yes,exclude,no
+SR117,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR118,exclude,0.000000,exclude,yes,report-status ambiguity,exclude,exclude,yes,exclude,no
+SR119,exclude,0.000000,exclude,yes,report-status ambiguity,exclude,include,no,exclude,no
+SR120,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR121,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR122,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR123,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR124,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR125,include,0.001729,exclude,yes,eligibility safety cues,include,include,yes,include,yes
+SR126,exclude,0.000000,exclude,yes,report-status ambiguity,exclude,exclude,yes,exclude,no
+SR127,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR128,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR129,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR130,include,0.001069,exclude,yes,eligibility safety cues,include,exclude,no,include,yes
+SR131,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR132,exclude,0.000000,exclude,yes,eligibility safety cues; report-status ambiguity,exclude,exclude,yes,exclude,no
+SR133,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR134,include,1.000000,include,no,,include,,yes,include,no
+SR135,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR136,include,0.001069,exclude,yes,eligibility safety cues,include,include,yes,include,yes
+SR137,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR138,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR139,include,1.000000,include,no,,include,,yes,include,no
+SR140,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR141,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR142,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR143,include,1.000000,include,yes,eligibility safety cues,include,include,yes,include,no
+SR144,include,1.000000,include,no,,include,,yes,include,no
+SR145,exclude,0.000000,exclude,yes,report-status ambiguity,exclude,exclude,yes,exclude,no
+SR146,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR147,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR148,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR149,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR150,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR151,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR152,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR153,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR154,exclude,0.000548,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR155,exclude,0.000000,exclude,yes,eligibility safety cues; report-status ambiguity,exclude,exclude,yes,exclude,no
+SR156,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR157,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR158,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR159,include,0.061884,include,yes,model uncertainty; eligibility safety cues,include,include,yes,include,no
+SR160,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR161,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR162,exclude,0.000000,exclude,yes,eligibility safety cues; report-status ambiguity,exclude,exclude,yes,exclude,no
+SR163,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR164,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR165,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR166,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR167,exclude,0.000000,exclude,yes,report-status ambiguity,exclude,exclude,yes,exclude,no
+SR168,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR169,exclude,0.003319,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR170,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR171,include,1.000000,include,yes,eligibility safety cues,include,include,yes,include,no
+SR172,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR173,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
+SR174,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR175,exclude,0.000000,exclude,yes,eligibility safety cues,exclude,exclude,yes,exclude,no
+SR176,include,1.000000,include,no,,include,,yes,include,no
+SR177,include,0.061884,include,yes,model uncertainty; eligibility safety cues,include,exclude,no,include,no
+SR178,exclude,0.322407,include,yes,model uncertainty; eligibility safety cues,exclude,exclude,yes,exclude,yes
+SR179,include,0.061884,include,yes,model uncertainty; eligibility safety cues,include,include,yes,include,no
+SR180,exclude,0.000000,exclude,no,,exclude,,yes,exclude,no
