@@ -1,0 +1,295 @@
+---
+title: "Systematic-Review Screening Copilot"
+subtitle: "Compare manual, AI-only, and AI-plus-human abstract screening without hiding the false negatives"
+description: "A reproducible synthetic benchmark comparing recall, precision, agreement, time, and cost across three abstract-screening strategies."
+date: 2026-07-27
+date-modified: 2026-07-26
+reviewed-date: null
+draft: true
+categories:
+  - systematic reviews
+  - responsible AI
+  - evidence synthesis
+  - reproducibility
+image-alt: "Three abstract-screening pathways comparing manual review, AI-only review, and AI-plus-human review."
+jupyter: python3
+---
+
+::: {.callout-warning}
+**Release status — Human review pending.**
+
+Material automation assisted this draft. It must not be treated as an approved
+public analytical release until the human checklist is complete.
+:::
+
+## The workflow question
+
+Abstract screening looks like a classification problem, but its most important
+error is asymmetric. A false positive creates more work at full-text review. A
+false negative can remove an eligible study from the evidence base before the
+review team ever reads it.
+
+This demonstration asks:
+
+> Can AI accelerate title-and-abstract screening while preserving expert
+> judgment, making missed eligible studies visible, and documenting the
+> trade-off among recall, precision, agreement, reviewer time, and modeled cost?
+
+The workflow compares:
+
+1. **Manual dual review:** two simulated independent reviewers plus adjudication.
+2. **AI only:** a transparent text classifier makes the final decision.
+3. **AI plus human:** the classifier prioritizes and explains, a primary human
+   reviews every record, and uncertain records receive a second human review.
+
+::: {.callout-important}
+## Safety boundary
+
+Every abstract, label, reviewer decision, time estimate, and cost estimate is
+synthetic. The classifier is a deterministic Naive Bayes teaching baseline—not
+a validated production model or a proxy for any commercial AI system. This
+example does not perform full-text review, risk-of-bias assessment, or clinical
+decision-making.
+:::
+
+## 1. Prespecify eligibility before running the model
+
+The synthetic review asks whether structured digital medication-adherence
+programmes improve adherence among adults with type 2 diabetes in randomized
+trials lasting at least 12 weeks.
+
+The complete criteria are machine readable:
+
+- [Eligibility criteria](../../data/screening_copilot/eligibility_criteria.json)
+- [Dataset manifest](../../data/screening_copilot/dataset_manifest.json)
+- [Evidence-package guide](../../data/screening_copilot/README.md)
+
+```{python}
+#| label: reproduce
+
+import csv
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd()
+DATA_DIR = ROOT / "data" / "screening_copilot"
+
+subprocess.run(
+    [sys.executable, "scripts/generate_screening_copilot_data.py"],
+    check=True,
+)
+subprocess.run(
+    [sys.executable, "scripts/systematic_review_screening_copilot.py"],
+    check=True,
+)
+
+criteria = json.loads(
+    (DATA_DIR / "eligibility_criteria.json").read_text(encoding="utf-8")
+)
+manifest = json.loads(
+    (DATA_DIR / "dataset_manifest.json").read_text(encoding="utf-8")
+)
+```
+
+The 40 calibration records are used to fit the classifier. All reported
+performance comes from a separate set of 180 held-out abstracts containing 36
+eligible and 144 ineligible records.
+
+## 2. Compare the three strategies
+
+```{python}
+#| label: strategy-comparison
+#| output: asis
+
+with (DATA_DIR / "strategy_metrics.csv").open(
+    newline="",
+    encoding="utf-8",
+) as stream:
+    metrics = list(csv.DictReader(stream))
+
+labels = {
+    "manual_dual_review": "Manual dual review",
+    "ai_only": "AI only",
+    "ai_plus_human": "AI plus human",
+}
+
+print(
+    "| Strategy | Recall | Precision | Agreement | Kappa | "
+    "Human minutes* | Cost* | Missed eligible |"
+)
+print("|---|---:|---:|---:|---:|---:|---:|---:|")
+for row in metrics:
+    print(
+        f"| {labels[row['strategy']]} "
+        f"| {float(row['recall']):.1%} "
+        f"| {float(row['precision']):.1%} "
+        f"| {float(row['agreement_with_gold']):.1%} "
+        f"| {float(row['cohen_kappa_with_gold']):.3f} "
+        f"| {row['human_reviewer_minutes']} "
+        f"| ${row['estimated_cost_usd']} "
+        f"| {row['missed_eligible_studies']} |"
+    )
+```
+
+*Time and cost are calculated from the explicit scenario inputs in
+[time_cost_assumptions.json](../../data/screening_copilot/time_cost_assumptions.json).
+They are not observed reviewer performance, salaries, or vendor prices.
+
+## 3. Inspect the AI-only false negatives
+
+```{python}
+#| label: false-negatives
+#| output: asis
+
+with (DATA_DIR / "missed_eligible_studies.csv").open(
+    newline="",
+    encoding="utf-8",
+) as stream:
+    missed = list(csv.DictReader(stream))
+
+print(f"**Eligible studies missed by AI-only screening: {len(missed)}**")
+print()
+print("| Record | Model probability | Why the language was difficult |")
+print("|---|---:|---|")
+for row in missed:
+    print(
+        f"| `{row['record_id']}` "
+        f"| {float(row['ai_probability_include']):.1%} "
+        f"| Eligible criteria were expressed with paraphrases rather than "
+        f"the calibration vocabulary. |"
+    )
+```
+
+The danger is not that the model produced an obviously absurd answer. The
+danger is that several exclusions looked confident while using different
+language for the same underlying eligibility concepts.
+
+The complete decisions remain inspectable:
+
+- [AI-only decisions](../../data/screening_copilot/ai_only_decisions.csv)
+- [Missed eligible studies](../../data/screening_copilot/missed_eligible_studies.csv)
+- [Manual review simulation](../../data/screening_copilot/manual_reviews.csv)
+
+## 4. Show where humans changed the result
+
+```{python}
+#| label: human-overrides
+#| output: asis
+
+with (DATA_DIR / "ai_plus_human_decisions.csv").open(
+    newline="",
+    encoding="utf-8",
+) as stream:
+    copilot = list(csv.DictReader(stream))
+
+overrides = [row for row in copilot if row["human_override_of_ai"] == "yes"]
+queued = [
+    row for row in copilot if row["secondary_review_required"] == "yes"
+]
+
+print("| Governance measure | Count |")
+print("|---|---:|")
+print(f"| Held-out abstracts with a primary human decision | {len(copilot)} |")
+print(f"| Records routed to a second human reviewer | {len(queued)} |")
+print(f"| Human overrides of the AI recommendation | {len(overrides)} |")
+print(
+    "| Eligible studies missed after AI-plus-human review "
+    f"| {sum(row['gold_decision'] == 'include' and row['final_decision'] == 'exclude' for row in copilot)} |"
+)
+```
+
+The copilot is not the final decision-maker. It supplies a probability,
+influential terms, and a review priority. The human reviewer applies the
+protocol criteria, and the workflow records every override.
+
+- [AI-plus-human decisions](../../data/screening_copilot/ai_plus_human_decisions.csv)
+- [Secondary human-review queue](../../data/screening_copilot/human_review_queue.csv)
+- [Machine-readable summary](../../data/screening_copilot/summary.json)
+- [Comparison report](../../data/screening_copilot/comparison_report.md)
+
+## 5. Interpret agreement correctly
+
+Agreement is reported in two different ways:
+
+- **Agreement with the synthetic criterion standard** measures the final
+  strategy decision against the prespecified ground truth.
+- **Internal agreement** measures the two simulated manual reviewers, or the AI
+  recommendation against the primary human decision in the copilot workflow.
+
+High overall agreement can coexist with dangerous false negatives when eligible
+studies are uncommon. Recall and the actual list of missed eligible studies must
+therefore remain visible.
+
+## 6. Validate the evidence package
+
+```{python}
+#| label: automated-tests
+
+test_run = subprocess.run(
+    [
+        sys.executable,
+        "-m",
+        "unittest",
+        "tests/test_systematic_review_screening_copilot.py",
+        "-v",
+    ],
+    check=True,
+    capture_output=True,
+    text=True,
+)
+print(test_run.stderr.strip() or test_run.stdout.strip())
+```
+
+The tests verify generator determinism, split isolation, scenario counts,
+false-negative visibility, reviewer disagreement, human final authority, review
+queue reasons, metric consistency, and the declared time-cost assumptions.
+
+## 7. Evidence-based design choices
+
+The [Cochrane Handbook](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04)
+describes title-and-abstract screening as deliberately over-inclusive and
+emphasizes prespecified eligibility criteria, transparent exclusions, and
+multiple reviewers in study-selection processes. The
+[PRISMA 2020 statement](https://www.bmj.com/content/372/bmj.n71) requires
+transparent reporting of how studies were identified and selected. Published
+work on [ASReview](https://www.nature.com/articles/s42256-020-00287-7)
+shows why transparent benchmarking is central when active learning is used to
+prioritize records.
+
+This demonstration implements those principles as software controls:
+
+- prespecified criteria before model fitting;
+- a calibration/evaluation split;
+- a sensitivity-oriented threshold;
+- human review of every record;
+- secondary review triggered by uncertainty and safety cues;
+- a complete list of false negatives and human overrides; and
+- reproducible metrics with explicit assumptions.
+
+## 8. What this proves—and what it does not
+
+This example proves that an AI-assisted screening workflow can be designed to
+make its risk visible. It does not prove that a particular model will generalize
+to another review, discipline, search strategy, language, or prevalence of
+eligible studies.
+
+A production workflow would also need:
+
+- protocol-specific piloting on real authorized records;
+- versioned prompts, models, thresholds, and stopping rules;
+- duplicate screening and adjudication consistent with the review protocol;
+- documented full-text exclusion reasons;
+- monitoring for topic, vocabulary, and prevalence shift; and
+- accountable subject-matter experts with authority to override the system.
+
+## Disclosure
+
+Material automation assisted this draft. Generative AI supported structure,
+code drafting, synthetic-text generation, and language refinement. AI is not an
+author. Human review is pending, and no claim should be publicly attributed to
+Andrie Udal until he independently verifies the criteria, code, outputs,
+limitations, wording, and release decision.
+
+No patient or client data were used.

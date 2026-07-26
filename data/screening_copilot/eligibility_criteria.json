@@ -1,0 +1,12 @@
+{
+  "comparator": "Usual care or a non-digital minimal reminder.",
+  "data_provenance": "Entirely synthetic educational records generated deterministically. No patient, client, bibliographic, or unpublished study data were used.",
+  "intervention": "A structured digital programme intended to improve medication adherence, such as an app, SMS programme, or connected dose log.",
+  "minimum_duration_weeks": 12,
+  "outcome": "Medication adherence or medication-taking behaviour is measured.",
+  "population": "Adults aged 18 years or older with type 2 diabetes.",
+  "report_status": "Completed primary study report with results.",
+  "review_question": "Among adults with type 2 diabetes, do structured digital medication-adherence programmes, compared with usual care or non-digital reminders, improve medication adherence in randomized controlled trials lasting at least 12 weeks?",
+  "screening_rule": "At title/abstract stage, retain uncertain records for full-text review. Do not infer an exclusion when required information is unreported.",
+  "study_design": "Randomized controlled trial."
+}

@@ -1,0 +1,4 @@
+strategy,true_positive,false_positive,false_negative,true_negative,recall,precision,accuracy,agreement_with_gold,cohen_kappa_with_gold,internal_agreement,internal_cohen_kappa,human_reviewer_minutes,machine_processing_minutes,total_work_minutes,estimated_cost_usd,unique_records_human_reviewed,second_human_reviews,missed_eligible_studies
+manual_dual_review,36,0,0,144,1.0000,1.0000,1.0000,1.0000,1.0000,0.9167,0.7368,549.0,0.0,549.0,686.25,180,180,0
+ai_only,28,2,8,142,0.7778,0.9333,0.9444,0.9444,0.8148,,,0.0,3.6,3.6,4.50,0,0,8
+ai_plus_human,36,0,0,144,1.0000,1.0000,1.0000,1.0000,1.0000,0.9444,0.8148,305.8,3.6,309.4,386.75,180,107,0

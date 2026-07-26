@@ -34,6 +34,8 @@ jobs:
           python scripts/generate_synthetic_trial.py
           python scripts/generate_workflow_doctor_data.py
           python scripts/health_data_workflow_doctor.py
+          python scripts/generate_screening_copilot_data.py
+          python scripts/systematic_review_screening_copilot.py
 
       - name: Require committed files to be reproducible
         run: git diff --exit-code -- data/

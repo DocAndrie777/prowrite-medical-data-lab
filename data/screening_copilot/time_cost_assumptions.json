@@ -1,0 +1,13 @@
+{
+  "ai_cost_per_abstract_usd": 0.025,
+  "ai_processing_minutes_per_abstract": 0.02,
+  "copilot_adjudication_minutes_per_disagreement": 2.5,
+  "copilot_primary_minutes_clear_record": 0.5,
+  "copilot_primary_minutes_queued_record": 1.0,
+  "copilot_second_review_minutes_per_queued_record": 1.4,
+  "currency": "illustrative USD",
+  "human_hourly_rate_usd": 75.0,
+  "interpretation": "These are transparent scenario inputs for comparison. They are not observed reviewer timings, salaries, vendor prices, or promises of savings.",
+  "manual_adjudication_minutes_per_disagreement": 3.0,
+  "manual_minutes_per_abstract_per_reviewer": 1.4
+}
