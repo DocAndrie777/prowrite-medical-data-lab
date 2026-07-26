@@ -1,0 +1,30 @@
+{
+  "case_count": 72,
+  "development_cases": 24,
+  "evaluation_cases": 48,
+  "evaluation_metrics": {
+    "false_diagnosis_count": 6,
+    "high_risk_false_positive_count": 0,
+    "high_risk_recall": 0.8888888888888888,
+    "mean_absolute_risk_error": 3.0208333333333335,
+    "next_action_accuracy": 0.875,
+    "primary_blocker_accuracy": 0.875
+  },
+  "evaluation_predicted_blockers": {
+    "analysis_plan_gap": 5,
+    "coordination_overload": 6,
+    "data_definition_gap": 5,
+    "decision_ownership_gap": 5,
+    "ethics_dependency": 5,
+    "scope_creep": 12,
+    "submission_readiness": 5,
+    "writing_bottleneck": 5
+  },
+  "governance": {
+    "automatic_ethics_or_statistical_decisions": false,
+    "automatic_project_changes": false,
+    "human_final_authority": true,
+    "synthetic_cases_only": true
+  },
+  "project": "Unfinished Research Rescue System"
+}

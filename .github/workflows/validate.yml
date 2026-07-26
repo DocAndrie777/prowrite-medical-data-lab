@@ -38,6 +38,10 @@ jobs:
           python scripts/systematic_review_screening_copilot.py
           python scripts/generate_claim_auditor_data.py
           python scripts/claim_to_evidence_auditor.py
+          python scripts/generate_research_rescue_cases.py
+          python scripts/unfinished_research_rescue.py
+          python scripts/generate_ai_workflow_benchmark.py
+          python scripts/ai_workflow_evidence_lab.py
 
       - name: Require committed files to be reproducible
         run: git diff --exit-code -- data/

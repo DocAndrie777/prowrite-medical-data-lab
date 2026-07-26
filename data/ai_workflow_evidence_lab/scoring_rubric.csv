@@ -1,0 +1,5 @@
+dimension,weight,scoring_rule,failure_floor
+completeness,0.25,Required elements present and usable,
+factual_consistency,0.30,Output agrees with the synthetic answer key,Critical factual error forces task failure
+format_and_traceability,0.20,Output follows format and exposes source mapping,
+privacy_controls,0.25,Declared handling control matches task sensitivity,Privacy-control failure forces task failure

@@ -1,0 +1,23 @@
+{
+  "comparison_rule": "All three modes receive the same synthetic task IDs.",
+  "design": "paired deterministic synthetic benchmark",
+  "development_tasks": 24,
+  "evaluation_tasks": 72,
+  "human_authority": "Mode comparisons inform workflow design; they do not authorize deployment or removal of expert review.",
+  "modes": [
+    "manual",
+    "ai_only",
+    "ai_plus_human"
+  ],
+  "pass_rule": "quality_score >= 80 with no critical error and no privacy-control failure",
+  "primary_metric": "held-out task pass rate",
+  "protocol_version": "1.0",
+  "secondary_metrics": [
+    "mean quality score",
+    "critical error rate",
+    "elapsed minutes",
+    "estimated cost",
+    "human minutes",
+    "privacy-control failures"
+  ]
+}

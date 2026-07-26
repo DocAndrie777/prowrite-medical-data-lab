@@ -1,0 +1,62 @@
+{
+  "evaluation_observation_count": 216,
+  "evaluation_task_count": 72,
+  "governance": {
+    "human_deployment_approval_required": true,
+    "named_model_evaluated": false,
+    "privacy_failures_are_simulated": true,
+    "real_workforce_evaluated": false,
+    "synthetic_simulation_only": true
+  },
+  "human_review_regression_count": 4,
+  "mode_metrics": {
+    "ai_only": {
+      "critical_error_rate": 0.0972,
+      "mean_elapsed_minutes": 9.29,
+      "mean_estimated_cost_usd": 1.78,
+      "mean_human_minutes": 0.74,
+      "mean_quality_score": 80.62,
+      "privacy_control_failures": 6,
+      "task_count": 72,
+      "task_pass_rate": 0.5,
+      "workflow_mode": "ai_only"
+    },
+    "ai_plus_human": {
+      "critical_error_rate": 0.0417,
+      "mean_elapsed_minutes": 22.96,
+      "mean_estimated_cost_usd": 13.65,
+      "mean_human_minutes": 16.53,
+      "mean_quality_score": 95.12,
+      "privacy_control_failures": 0,
+      "task_count": 72,
+      "task_pass_rate": 0.9583,
+      "workflow_mode": "ai_plus_human"
+    },
+    "manual": {
+      "critical_error_rate": 0.0556,
+      "mean_elapsed_minutes": 51.96,
+      "mean_estimated_cost_usd": 37.41,
+      "mean_human_minutes": 51.96,
+      "mean_quality_score": 89.83,
+      "privacy_control_failures": 0,
+      "task_count": 72,
+      "task_pass_rate": 0.9444,
+      "workflow_mode": "manual"
+    }
+  },
+  "paired_comparisons": {
+    "ai_only_vs_ai_plus_human": {
+      "additional_privacy_control_failures": 6,
+      "quality_score_difference": -14.5,
+      "task_pass_rate_difference": -0.4583
+    },
+    "ai_plus_human_vs_manual": {
+      "elapsed_time_reduction": 0.5581,
+      "estimated_cost_reduction": 0.6351,
+      "human_effort_reduction": 0.6819,
+      "quality_score_difference": 5.29,
+      "task_pass_rate_difference": 0.0139
+    }
+  },
+  "project": "AI Workflow Evidence Lab"
+}

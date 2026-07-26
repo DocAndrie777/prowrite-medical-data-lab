@@ -1,0 +1,219 @@
+---
+title: "Unfinished Research Rescue System"
+subtitle: "Diagnose the blocker, expose dependencies, estimate risk, and recommend the next accountable action"
+description: "A reproducible synthetic benchmark for diagnosing stalled research workflows without confusing triage with scientific judgment."
+date: 2026-07-29
+date-modified: 2026-07-26
+reviewed-date: null
+draft: true
+categories:
+  - research workflow
+  - responsible AI
+  - reproducibility
+  - project diagnosis
+image-alt: "A stalled research workflow is organized into blockers, dependencies, risk, and one human-approved next action."
+jupyter: python3
+---
+
+::: {.callout-warning}
+**Release status — Human review pending.**
+
+Material automation assisted this draft. It must not be treated as an approved
+public analytical release until the human checklist is complete.
+:::
+
+## The workflow question
+
+Unfinished research is often described as a motivation problem. That label can
+hide a more actionable diagnosis: an unresolved ethics dependency, an undefined
+dataset, unclear decision ownership, an unlocked analysis plan, expanding
+scope, a writing handoff, coordination overload, or submission-readiness work.
+
+This demonstration asks:
+
+> Can a transparent triage tool identify the primary workflow blocker, estimate
+> delivery risk, and recommend one next action while preserving human authority?
+
+::: {.callout-important}
+## Safety boundary
+
+Every case, dependency, deadline, annotation, and result is synthetic. The risk
+score is a prioritization aid, not a forecast. The tool never changes a study,
+approves an analysis, or makes an ethics, authorship, contractual, or submission
+decision.
+:::
+
+## 1. Generate the case studies
+
+The benchmark contains 72 synthetic cases across eight blocker patterns:
+
+- 24 development cases used to inspect the rules;
+- 48 held-out evaluation cases;
+- explicit dependency, ownership, scope, deadline, and readiness features; and
+- deliberately ambiguous cases with competing secondary blockers.
+
+- [Synthetic cases](../../data/research_rescue/synthetic_case_studies.csv)
+- [Action playbook](../../data/research_rescue/action_playbook.csv)
+- [Dataset manifest](../../data/research_rescue/dataset_manifest.json)
+- [Evidence-package guide](../../data/research_rescue/README.md)
+
+```{python}
+#| label: reproduce
+
+import csv
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd()
+DATA_DIR = ROOT / "data" / "research_rescue"
+
+subprocess.run(
+    [sys.executable, "scripts/generate_research_rescue_cases.py"],
+    check=True,
+)
+subprocess.run(
+    [sys.executable, "scripts/unfinished_research_rescue.py"],
+    check=True,
+)
+
+summary = json.loads((DATA_DIR / "summary.json").read_text(encoding="utf-8"))
+```
+
+## 2. Measure held-out diagnostic performance
+
+```{python}
+#| label: performance
+#| output: asis
+
+metrics = summary["evaluation_metrics"]
+rows = [
+    ("Primary-blocker accuracy", f"{metrics['primary_blocker_accuracy']:.1%}"),
+    ("Next-action accuracy", f"{metrics['next_action_accuracy']:.1%}"),
+    ("High-risk recall", f"{metrics['high_risk_recall']:.1%}"),
+    ("High-risk false positives", metrics["high_risk_false_positive_count"]),
+    ("Mean absolute risk error", f"{metrics['mean_absolute_risk_error']:.1f} points"),
+    ("False diagnoses", metrics["false_diagnosis_count"]),
+]
+
+print("| Metric | Held-out result |")
+print("|---|---:|")
+for label, value in rows:
+    print(f"| {label} | {value} |")
+```
+
+The primary-blocker and next-action accuracies are intentionally imperfect.
+Competing signals can make a plausible secondary blocker outrank the planted
+primary blocker. The error export makes those cases visible.
+
+## 3. Inspect the priority queue
+
+```{python}
+#| label: priority-queue
+#| output: asis
+
+with (DATA_DIR / "priority_queue.csv").open(newline="", encoding="utf-8") as handle:
+    queue = list(csv.DictReader(handle))
+
+print("| Case | Risk | Predicted blocker | Next action |")
+print("|---|---:|---|---|")
+for row in queue[:8]:
+    print(
+        f"| `{row['case_id']}` | {row['predicted_risk_score']} "
+        f"({row['predicted_risk_tier']}) | "
+        f"{row['predicted_primary_blocker']} | "
+        f"{row['recommended_next_action']} |"
+    )
+```
+
+A high score moves a case upward for review. It does not authorize a decision.
+The queue is designed to help a team decide where accountable human attention
+may unlock the most work.
+
+## 4. Make diagnostic errors inspectable
+
+```{python}
+#| label: false-diagnoses
+#| output: asis
+
+with (DATA_DIR / "false_diagnoses.csv").open(
+    newline="",
+    encoding="utf-8",
+) as handle:
+    false_diagnoses = list(csv.DictReader(handle))
+
+print(f"**Held-out false diagnoses: {len(false_diagnoses)}**")
+print()
+print("| Case | Gold blocker | Predicted blocker | Confidence gap |")
+print("|---|---|---|---:|")
+for row in false_diagnoses:
+    print(
+        f"| `{row['case_id']}` | {row['gold_primary_blocker']} | "
+        f"{row['predicted_primary_blocker']} | {row['confidence_gap']} |"
+    )
+```
+
+The system over-prioritizes visible scope creep in several ambiguous cases.
+That is a useful warning: a scoring rule can be transparent and reproducible
+while still diagnosing the wrong bottleneck.
+
+- [Complete diagnostic results](../../data/research_rescue/diagnostic_results.csv)
+- [Priority queue](../../data/research_rescue/priority_queue.csv)
+- [False diagnoses](../../data/research_rescue/false_diagnoses.csv)
+- [Human-readable report](../../data/research_rescue/rescue_report.md)
+
+## 5. Test the implementation
+
+```{python}
+#| label: automated-tests
+
+test_run = subprocess.run(
+    [
+        sys.executable,
+        "-m",
+        "unittest",
+        "tests/test_unfinished_research_rescue.py",
+        "-v",
+    ],
+    check=True,
+    capture_output=True,
+    text=True,
+)
+print(test_run.stderr.strip() or test_run.stdout.strip())
+```
+
+The tests verify deterministic generation, held-out separation, provenance,
+playbook consistency, queue ordering, benchmark errors, and human authority.
+
+## 6. Evidence-based design choices
+
+The [NIH rigor and reproducibility guidance](https://www.grants.nih.gov/policy-and-compliance/policy-topics/reproducibility)
+emphasizes documented design, methodology, analysis, interpretation, and
+reporting. The [EQUATOR Network](https://www.equator-network.org/) provides
+structured reporting guidance for major study types. These sources do not
+validate this triage score; they support the decision to make research stages,
+checks, and responsibilities explicit.
+
+The system therefore recommends a small accountable next action instead of
+generating an entire new plan. It routes scientific and governance decisions
+back to the investigator.
+
+## 7. What this proves—and what it does not
+
+This project proves that workflow diagnosis can be made explicit,
+reproducible, testable, and auditable. It does not prove that eight rules can
+diagnose a real research program.
+
+A production implementation would need locally validated blocker definitions,
+secure access controls, stakeholder interviews, document provenance, dependency
+ownership, override logs, calibration against observed outcomes, and review by
+the relevant scientific, ethics, legal, and institutional authorities.
+
+## Disclosure
+
+Material automation assisted this draft. Generative AI supported structure,
+code drafting, synthetic-case generation, image generation, and language
+refinement. AI is not an author. Human review is pending.
+
+No patient or client data were used.
