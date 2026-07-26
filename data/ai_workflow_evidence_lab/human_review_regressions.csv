@@ -1,0 +1,5 @@
+task_id,split,category,difficulty,privacy_sensitivity,workflow_mode,quality_score,elapsed_minutes,human_minutes,estimated_cost_usd,critical_error,privacy_control_failure,passed,failure_reason,measurement_source,manual_quality_score,assisted_quality_score,quality_difference
+LAB-029,evaluation,data_quality_triage,MEDIUM,RESTRICTED,ai_plus_human,87,24,17.3,14.21,1,0,0,reviewer_missed_flag,deterministic_synthetic_simulation,91,87,-4
+LAB-058,evaluation,structured_summary,LOW,STANDARD,ai_plus_human,92,17,12.2,10.53,1,0,0,reviewer_missed_flag,deterministic_synthetic_simulation,99,92,-7
+LAB-085,evaluation,statistical_reporting,LOW,RESTRICTED,ai_plus_human,86,14,10.1,9.02,0,0,1,automation_bias_regression,deterministic_synthetic_simulation,94,86,-8
+LAB-087,evaluation,statistical_reporting,HIGH,STANDARD,ai_plus_human,79,31,22.3,17.81,1,0,0,reviewer_missed_flag,deterministic_synthetic_simulation,82,79,-3

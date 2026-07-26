@@ -1,0 +1,233 @@
+---
+title: "AI Workflow Evidence Lab"
+subtitle: "Benchmark manual, AI-only, and AI-plus-human work before adopting the workflow"
+description: "A reproducible synthetic evaluation protocol for quality, reliability, speed, cost, privacy controls, and human effort."
+date: 2026-07-30
+date-modified: 2026-07-26
+reviewed-date: null
+draft: true
+categories:
+  - responsible AI
+  - workflow evaluation
+  - human oversight
+  - reproducibility
+image-alt: "Three workflow lanes—manual, AI-only, and AI-plus-human—are compared across quality, speed, cost, reliability, privacy, and human effort."
+jupyter: python3
+---
+
+::: {.callout-warning}
+**Release status — Human review pending.**
+
+Material automation assisted this draft. It must not be treated as an approved
+public analytical release until the human checklist is complete.
+:::
+
+## The workflow question
+
+An impressive AI demonstration is not an evaluation. A workflow can be fast
+while producing more critical errors, cheap while shifting work into review,
+or accurate on average while failing on the cases that matter most.
+
+This demonstration asks:
+
+> How should manual, AI-only, and AI-plus-human workflows be compared on the
+> same tasks before an organization decides whether to adopt them?
+
+::: {.callout-important}
+## Interpretation boundary
+
+Every task, score, time, cost, error, and privacy-control event is a
+deterministic simulation. No named AI model or real workforce was evaluated.
+The results demonstrate an evaluation design; they do not establish real-world
+safety, effectiveness, savings, or deployment readiness.
+:::
+
+## 1. Lock the protocol before reading the results
+
+The Evidence Lab uses:
+
+- 96 fully synthetic tasks across six research-workflow categories;
+- 24 development and 72 held-out evaluation tasks;
+- identical task IDs for manual, AI-only, and AI-plus-human modes;
+- a published scoring rubric; and
+- a failure floor: quality below 80, a critical error, or a privacy-control
+  failure means the task does not pass.
+
+- [Synthetic tasks](../../data/ai_workflow_evidence_lab/synthetic_tasks.csv)
+- [Evaluation protocol](../../data/ai_workflow_evidence_lab/evaluation_protocol.json)
+- [Scoring rubric](../../data/ai_workflow_evidence_lab/scoring_rubric.csv)
+- [Dataset manifest](../../data/ai_workflow_evidence_lab/dataset_manifest.json)
+- [Evidence-package guide](../../data/ai_workflow_evidence_lab/README.md)
+
+```{python}
+#| label: reproduce
+
+import csv
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd()
+DATA_DIR = ROOT / "data" / "ai_workflow_evidence_lab"
+
+subprocess.run(
+    [sys.executable, "scripts/generate_ai_workflow_benchmark.py"],
+    check=True,
+)
+subprocess.run(
+    [sys.executable, "scripts/ai_workflow_evidence_lab.py"],
+    check=True,
+)
+
+summary = json.loads((DATA_DIR / "summary.json").read_text(encoding="utf-8"))
+```
+
+## 2. Compare all three modes
+
+```{python}
+#| label: mode-comparison
+#| output: asis
+
+metrics = summary["mode_metrics"]
+print("| Mode | Quality | Pass rate | Critical errors | Time | Human effort | Cost | Privacy failures |")
+print("|---|---:|---:|---:|---:|---:|---:|---:|")
+for mode in ("manual", "ai_only", "ai_plus_human"):
+    row = metrics[mode]
+    print(
+        f"| {mode} | {row['mean_quality_score']:.1f} | "
+        f"{row['task_pass_rate']:.1%} | {row['critical_error_rate']:.1%} | "
+        f"{row['mean_elapsed_minutes']:.1f} min | "
+        f"{row['mean_human_minutes']:.1f} min | "
+        f"${row['mean_estimated_cost_usd']:.2f} | "
+        f"{row['privacy_control_failures']} |"
+    )
+```
+
+In this simulation, AI-only work is fastest but clears only half of held-out
+tasks under the locked failure rule. AI-plus-human performs best on average,
+but that average is not evidence that review is infallible.
+
+## 3. Quantify the paired trade-off
+
+```{python}
+#| label: paired-comparison
+#| output: asis
+
+paired = summary["paired_comparisons"]["ai_plus_human_vs_manual"]
+print("| AI-plus-human versus manual | Result |")
+print("|---|---:|")
+print(f"| Mean quality difference | {paired['quality_score_difference']:+.1f} points |")
+print(f"| Elapsed-time reduction | {paired['elapsed_time_reduction']:.1%} |")
+print(f"| Human-effort reduction | {paired['human_effort_reduction']:.1%} |")
+print(f"| Estimated-cost reduction | {paired['estimated_cost_reduction']:.1%} |")
+print(f"| Pass-rate difference | {paired['task_pass_rate_difference']:+.1%} |")
+```
+
+Cost uses a declared teaching assumption of $0.72 per human minute plus a fixed
+synthetic inference cost. It excludes procurement, integration, training,
+monitoring, security, and incident response.
+
+## 4. Inspect failure cases—not just averages
+
+```{python}
+#| label: failure-cases
+#| output: asis
+
+with (DATA_DIR / "failure_cases.csv").open(newline="", encoding="utf-8") as handle:
+    failures = list(csv.DictReader(handle))
+
+by_mode = {}
+for mode in ("manual", "ai_only", "ai_plus_human"):
+    by_mode[mode] = sum(row["workflow_mode"] == mode for row in failures)
+
+print("| Mode | Held-out failed observations |")
+print("|---|---:|")
+for mode, count in by_mode.items():
+    print(f"| {mode} | {count} |")
+```
+
+```{python}
+#| label: review-regressions
+#| output: asis
+
+with (DATA_DIR / "human_review_regressions.csv").open(
+    newline="",
+    encoding="utf-8",
+) as handle:
+    regressions = list(csv.DictReader(handle))
+
+print(f"**AI-plus-human quality regressed below manual on {len(regressions)} held-out tasks.**")
+print()
+print("| Task | Category | Manual | AI plus human | Difference |")
+print("|---|---|---:|---:|---:|")
+for row in regressions:
+    print(
+        f"| `{row['task_id']}` | {row['category']} | "
+        f"{row['manual_quality_score']} | {row['assisted_quality_score']} | "
+        f"{int(row['quality_difference']):+d} |"
+    )
+```
+
+- [Complete observations](../../data/ai_workflow_evidence_lab/benchmark_observations.csv)
+- [Mode comparison](../../data/ai_workflow_evidence_lab/mode_comparison.csv)
+- [Failure cases](../../data/ai_workflow_evidence_lab/failure_cases.csv)
+- [Human-review regressions](../../data/ai_workflow_evidence_lab/human_review_regressions.csv)
+- [Benchmark report](../../data/ai_workflow_evidence_lab/benchmark_report.md)
+
+## 5. Test the benchmark
+
+```{python}
+#| label: automated-tests
+
+test_run = subprocess.run(
+    [
+        sys.executable,
+        "-m",
+        "unittest",
+        "tests/test_ai_workflow_evidence_lab.py",
+        "-v",
+    ],
+    check=True,
+    capture_output=True,
+    text=True,
+)
+print(test_run.stderr.strip() or test_run.stdout.strip())
+```
+
+The tests verify deterministic generation, paired modes, split isolation, pass
+rules, exported metrics, simulated privacy failures, review regressions, and
+governance boundaries.
+
+## 6. Evidence-based design choices
+
+The [NIST AI Risk Management Framework](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10)
+describes governance, mapping, measurement, and management as connected risk
+functions. Its [MEASURE guidance](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)
+calls for documented metrics, testing, comparison with benchmarks, uncertainty,
+and limitations. The
+[NIST Generative AI Profile](https://doi.org/10.6028/NIST.AI.600-1) extends the
+framework to generative-AI risks.
+
+This benchmark operationalizes a narrow part of that logic: compare the human
+baseline, measure more than speed, publish failure rules, and keep the deployment
+decision separate from the benchmark result.
+
+## 7. What this proves—and what it does not
+
+This project proves that a workflow comparison can be pre-specified,
+reproducible, multidimensional, and inspectable. It does not prove that the
+simulated ranking will hold for a real model, organization, specialty, or task.
+
+A real evaluation would require representative authorized tasks, blinded or
+independent scoring where feasible, inter-rater reliability, uncertainty
+intervals, security and privacy review, subgroup analysis, incident monitoring,
+versioned model and prompt records, and a predeclared stopping rule.
+
+## Disclosure
+
+Material automation assisted this draft. Generative AI supported structure,
+code drafting, synthetic benchmark generation, image generation, and language
+refinement. AI is not an author. Human review is pending.
+
+No patient or client data were used.

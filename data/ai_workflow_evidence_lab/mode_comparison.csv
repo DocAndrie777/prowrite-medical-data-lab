@@ -1,0 +1,4 @@
+workflow_mode,task_count,mean_quality_score,task_pass_rate,critical_error_rate,mean_elapsed_minutes,mean_human_minutes,mean_estimated_cost_usd,privacy_control_failures
+manual,72,89.83,0.9444,0.0556,51.96,51.96,37.41,0
+ai_only,72,80.62,0.5,0.0972,9.29,0.74,1.78,6
+ai_plus_human,72,95.12,0.9583,0.0417,22.96,16.53,13.65,0

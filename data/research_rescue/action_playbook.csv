@@ -1,0 +1,9 @@
+blocker_code,next_best_action,reasoning
+ethics_dependency,Resolve the ethics submission dependency,"Confirm the required ethics documents, assign an owner, and record the next external decision date."
+data_definition_gap,Complete the data dictionary and source map,"Lock variable definitions, permitted values, provenance, and source-to-analysis mappings before cleaning."
+decision_ownership_gap,Assign a decision owner and deadline,Name the person accountable for the unresolved decision and document the decision rule and due date.
+analysis_plan_gap,Lock the minimum analysis plan,"Define the primary question, estimand, population, outcome, and sensitivity checks before running models."
+scope_creep,Freeze the minimum viable research scope,Separate must-have outputs from later extensions and pause new objectives until the core deliverable is complete.
+writing_bottleneck,Draft results from locked analytical outputs,"Build the results narrative directly from approved tables and figures, leaving interpretation decisions visible."
+coordination_overload,Sequence the critical dependency,Choose the one dependency that unlocks the most downstream work and pause lower-value parallel tasks.
+submission_readiness,Complete the target-journal readiness check,"Run the relevant reporting checklist, reconcile files, and assign final approval rather than reopening the analysis."

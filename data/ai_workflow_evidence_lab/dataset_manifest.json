@@ -1,0 +1,21 @@
+{
+  "categories": [
+    "evidence_extraction",
+    "data_quality_triage",
+    "abstract_screening",
+    "structured_summary",
+    "citation_audit",
+    "statistical_reporting"
+  ],
+  "contains_patient_or_client_data": false,
+  "dataset_name": "AI Workflow Evidence Lab synthetic benchmark",
+  "modes": [
+    "manual",
+    "ai_only",
+    "ai_plus_human"
+  ],
+  "observation_count": 288,
+  "provenance": "Fully synthetic tasks and deterministic simulated observations.",
+  "task_count": 96,
+  "warning": "The benchmark does not measure a named AI model or a real workforce. Results demonstrate evaluation design and must not be generalized."
+}
