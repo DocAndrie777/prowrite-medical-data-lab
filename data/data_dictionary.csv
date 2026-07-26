@@ -1,0 +1,7 @@
+variable,type,allowed_values,missing_allowed,definition
+participant_id,string,SYN0001-SYN0320,No,Synthetic row identifier; not derived from a real person.
+study_arm,categorical,standard_workflow | reminder_bundle,No,Synthetic randomized workflow assignment.
+age_years,integer,18-80,No,Synthetic age at baseline in completed years.
+sex_at_baseline,categorical,female | male,No,Synthetic binary category generated for the teaching example.
+baseline_comorbidity,integer,0 | 1,No,Synthetic indicator of at least one baseline comorbidity.
+followup_complete_30d,integer,0 | 1 | blank,Yes,Synthetic completion of a 30-day follow-up assessment; blank means outcome status was not observed.

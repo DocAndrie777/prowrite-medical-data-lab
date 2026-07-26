@@ -1,0 +1,24 @@
+error_id,participant_id,field,error_type,original_value,corrupted_value,expected_rule_id,expected_disposition
+E001,HWD0011,sex_at_baseline,category_alias,female,F ,R004,repaired
+E002,HWD0015,region,category_alias,NCR,metro manila,R004,repaired
+E003,HWD0018,smoking_status,category_alias,former,Never Smoker,R004,repaired
+E004,HWD0021,visit_date,ambiguous_date,2026-03-17,02/03/2026,R010,quarantined
+E005,HWD0024,visit_date,date_format,2026-02-05,2026/04/07,R010,repaired
+E006,HWD0027,age_years,required_missing,57,,R003,quarantined
+E007,HWD0031,systolic_bp,numeric_parse,111,one twenty,R006,quarantined
+E008,HWD0035,systolic_bp|diastolic_bp,swapped_blood_pressure,135|79,79|135,R008,repaired
+E009,HWD0039,systolic_bp,spreadsheet_formula,120,'=120+5,R009,quarantined
+E010,HWD0042,diastolic_bp,numeric_text,74, 85 ,R006,repaired
+E011,HWD0045,has_diabetes,category_alias,0,Yes,R004,repaired
+E012,HWD0048,followup_status,category_alias,completed,lost follow up,R004,repaired
+E013,HWD0050,region,optional_missing,NCR,N/A,R005,repaired
+E014,HWD0054,age_years,out_of_range,53,9,R007,quarantined
+E015,HWD0059,systolic_bp,out_of_range,104,280,R007,quarantined
+E016,HWD0061,participant_id,identifier_whitespace,HWD0061, HWD0061 ,R012,repaired
+E017,HWD0069,visit_date,excel_serial_date,2026-06-18,46069,R011,repaired
+E018,HWD0074,followup_status,optional_missing,completed,,R005,repaired
+E019,HWD0080,age_years,numeric_text,61,67.0,R006,repaired
+E020,HWD0085,smoking_status,category_alias,never,ex-smoker,R004,repaired
+E021,HWD0003,*,exact_duplicate,one row,two identical rows,R001,duplicate_removed
+E022,HWD0007,systolic_bp,conflicting_duplicate,136,161,R002,quarantined
+E023,HWD0090,followup_status,conflicting_duplicate,completed,pending,R002,quarantined

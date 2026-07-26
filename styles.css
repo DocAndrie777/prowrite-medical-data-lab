@@ -1,0 +1,109 @@
+:root {
+  --prowrite-navy: #123047;
+  --prowrite-teal: #0f7c82;
+  --prowrite-ink: #243746;
+  --prowrite-pale: #eef5f6;
+  --prowrite-warm: #fbf7ee;
+}
+
+body {
+  color: var(--prowrite-ink);
+}
+
+.navbar {
+  border-bottom: 4px solid var(--prowrite-teal);
+}
+
+.navbar-brand {
+  font-weight: 750;
+  letter-spacing: 0.01em;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--prowrite-navy);
+}
+
+h2 {
+  margin-top: 2rem;
+}
+
+a {
+  color: #0b6e74;
+}
+
+.lab-hero {
+  padding: 2.6rem 2.8rem;
+  margin: 0.5rem 0 2.2rem;
+  color: white;
+  background:
+    linear-gradient(110deg, rgba(18, 48, 71, 0.98), rgba(15, 124, 130, 0.9)),
+    repeating-linear-gradient(90deg, transparent 0 55px, rgba(255, 255, 255, 0.06) 55px 56px);
+  border-radius: 0.8rem;
+}
+
+.lab-hero h1,
+.lab-hero a {
+  color: white;
+}
+
+.lab-hero p {
+  max-width: 52rem;
+  font-size: 1.12rem;
+}
+
+.status-pending,
+.status-approved {
+  border-radius: 0.55rem;
+  padding: 1rem 1.1rem;
+  margin: 1.2rem 0 1.8rem;
+}
+
+.status-pending {
+  border-left: 5px solid #b86b00;
+  background: var(--prowrite-warm);
+}
+
+.status-approved {
+  border-left: 5px solid var(--prowrite-teal);
+  background: var(--prowrite-pale);
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.8rem;
+  margin: 1.2rem 0 1.7rem;
+}
+
+.metric-card {
+  padding: 1rem;
+  border: 1px solid #c9d9dc;
+  border-radius: 0.55rem;
+  background: #fff;
+}
+
+.metric-card strong {
+  display: block;
+  color: var(--prowrite-teal);
+  font-size: 1.35rem;
+}
+
+.callout {
+  border-radius: 0.5rem;
+}
+
+code {
+  color: #7a2f4b;
+}
+
+.table {
+  font-size: 0.94rem;
+}
+
+@media (max-width: 640px) {
+  .lab-hero {
+    padding: 1.7rem 1.3rem;
+  }
+}

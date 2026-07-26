@@ -1,0 +1,24 @@
+event_id,source_row,participant_id,rule_id,field,severity,action,original_value,new_value,message
+A0001,62,HWD0061,R012,participant_id,warning,normalized, HWD0061 ,HWD0061,Trimmed identifier whitespace.
+A0002,122,HWD0003,R001,*,warning,duplicate_removed,identical row,,Removed an exact duplicate and retained the earliest source row.
+A0003,8|123,HWD0007,R002,participant_id,critical,quarantined,2 rows,,All rows were quarantined because duplicate values conflict.
+A0004,91|124,HWD0090,R002,participant_id,critical,quarantined,2 rows,,All rows were quarantined because duplicate values conflict.
+A0005,12,HWD0011,R004,sex_at_baseline,warning,normalized,F ,female,Mapped a documented category alias to its canonical value.
+A0006,16,HWD0015,R004,region,warning,normalized,metro manila,NCR,Mapped a documented category alias to its canonical value.
+A0007,19,HWD0018,R004,smoking_status,warning,normalized,Never Smoker,never,Mapped a documented category alias to its canonical value.
+A0008,22,HWD0021,R010,visit_date,critical,quarantined,02/03/2026,,Slash date is ambiguous between day-first and month-first conventions.
+A0009,25,HWD0024,R010,visit_date,warning,normalized,2026/04/07,2026-04-07,Normalized an unambiguous alternate date format.
+A0010,28,HWD0027,R003,age_years,critical,quarantined,,,Required numeric value is missing.
+A0011,32,HWD0031,R006,systolic_bp,critical,quarantined,one twenty,,Value cannot be losslessly parsed as an integer.
+A0012,36,HWD0035,R008,systolic_bp|diastolic_bp,warning,repaired,79|135,135|79,Swapped a plausible transposed blood-pressure pair.
+A0013,40,HWD0039,R009,systolic_bp,critical,quarantined,'=120+5,,Spreadsheet formula or error token was not evaluated.
+A0014,43,HWD0042,R006,diastolic_bp,warning,normalized, 85 ,85,Losslessly normalized numeric text to an integer.
+A0015,46,HWD0045,R004,has_diabetes,warning,normalized,Yes,1,Mapped a documented category alias to its canonical value.
+A0016,49,HWD0048,R004,followup_status,warning,normalized,lost follow up,lost_to_followup,Mapped a documented category alias to its canonical value.
+A0017,51,HWD0050,R005,region,info,normalized,N/A,unknown,Encoded a documented optional missing value as unknown.
+A0018,55,HWD0054,R007,age_years,critical,quarantined,9,,Value is outside the documented range 18-90.
+A0019,60,HWD0059,R007,systolic_bp,critical,quarantined,280,,Value is outside the documented range 70-250.
+A0020,70,HWD0069,R011,visit_date,warning,normalized,46069,2026-02-16,Converted a bounded Excel serial date using the 1899-12-30 origin.
+A0021,75,HWD0074,R005,followup_status,info,normalized,,unknown,Encoded a documented optional missing value as unknown.
+A0022,81,HWD0080,R006,age_years,warning,normalized,67.0,67,Losslessly normalized numeric text to an integer.
+A0023,86,HWD0085,R004,smoking_status,warning,normalized,ex-smoker,former,Mapped a documented category alias to its canonical value.

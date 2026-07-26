@@ -1,0 +1,282 @@
+---
+title: "Health-Data Workflow Doctor"
+subtitle: "Diagnose spreadsheet errors before they become analytical conclusions"
+description: "A reproducible synthetic registry with deliberately planted duplicates, missing values, inconsistent categories, ambiguous dates, formula cells, and measurement errors—plus a conservative repair and quarantine pipeline."
+date: 2026-07-26
+date-modified: 2026-07-26
+reviewed-date: 2026-07-26
+draft: false
+categories:
+  - data quality
+  - reproducibility
+  - synthetic data
+  - workflow diagnosis
+image-alt: "Before-and-after health-data quality audit with repaired and quarantined records."
+jupyter: python3
+---
+
+::: {.callout-note}
+**Release status — Human review complete.**
+
+Reviewed and approved by Andrie Udal, PhD, MSHDS<br>
+Healthcare Data Science Lead, ProWrite Medical Research Support
+:::
+
+## The workflow question
+
+A model cannot rescue a dataset whose meaning has already been damaged.
+Duplicates change denominators. Missing required values silently change the
+analysis population. Inconsistent categories split one group into several
+labels. Spreadsheet formulas, serial dates, and numeric text can look ordinary
+until a downstream calculation fails—or worse, succeeds with the wrong input.
+
+This worked example asks:
+
+> Can a transparent pipeline identify deliberately planted health-data errors,
+> make only defensible automatic repairs, quarantine ambiguous records, and
+> leave a complete machine-readable audit trail before modeling begins?
+
+The pipeline behaves like a workflow doctor:
+
+1. **Diagnose** each violation against a documented rule.
+2. **Treat** only errors with a deterministic, reversible correction.
+3. **Quarantine** records that require source verification or human judgment.
+4. **Verify** that the resulting analytical file satisfies its declared schema.
+
+::: {.callout-important}
+## Safety boundary
+
+This is an educational synthetic-data demonstration. No patient, client,
+hospital, or study data were used. The ranges and aliases are teaching rules,
+not universal clinical definitions. The pipeline does not diagnose a person,
+recommend treatment, or make clinical decisions.
+:::
+
+## 1. Reproduce the diagnosis
+
+The source generator creates 120 plausible synthetic registry records and then
+plants 23 documented data-quality problems. The cleaning script does not read
+the planted-error manifest while deciding what to repair; the manifest exists
+only as ground truth for validation tests.
+
+```{python}
+#| label: reproduce
+
+import csv
+import json
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path.cwd()
+DATA_DIR = ROOT / "data" / "workflow_doctor"
+
+subprocess.run(
+    [sys.executable, "scripts/generate_workflow_doctor_data.py"],
+    check=True,
+)
+subprocess.run(
+    [sys.executable, "scripts/health_data_workflow_doctor.py"],
+    check=True,
+)
+```
+
+The complete, downloadable evidence package is:
+
+- [Evidence-package guide](../../data/workflow_doctor/README.md)
+- [Dirty synthetic registry](../../data/workflow_doctor/synthetic_health_registry_dirty.csv)
+- [Planted-error ground truth](../../data/workflow_doctor/planted_error_manifest.csv)
+- [Documented data rules](../../data/workflow_doctor/data_rules.csv)
+- [Analysis-ready output](../../data/workflow_doctor/synthetic_health_registry_clean.csv)
+- [Quarantined records](../../data/workflow_doctor/quarantined_rows.csv)
+- [Row-level audit log](../../data/workflow_doctor/audit_log.csv)
+- [Machine-readable summary](../../data/workflow_doctor/summary.json)
+- [Before-and-after report](../../data/workflow_doctor/before_after_report.md)
+
+## 2. Read the rules before the results
+
+The repair policy is intentionally asymmetric: an automatic change must be
+safe enough to justify; quarantine needs only unresolved doubt.
+
+```{python}
+#| label: rules
+#| output: asis
+
+with (DATA_DIR / "data_rules.csv").open(newline="", encoding="utf-8") as stream:
+    rules = list(csv.DictReader(stream))
+
+print("| Rule | Diagnostic | Automatic action |")
+print("|---|---|---|")
+for rule in rules:
+    print(
+        f"| `{rule['rule_id']}` — {rule['rule_name']} "
+        f"| {rule['diagnostic']} | {rule['automatic_action']} |"
+    )
+```
+
+Notably, the pipeline does **not**:
+
+- guess whether `02/03/2026` means February 3 or March 2;
+- select one of two conflicting records merely because it appears first;
+- evaluate a formula found in a data cell;
+- cap an implausible measurement at an arbitrary threshold; or
+- impute a required value without an analysis-specific missing-data plan.
+
+## 3. Before-and-after diagnosis
+
+```{python}
+#| label: summary
+#| output: asis
+
+summary = json.loads((DATA_DIR / "summary.json").read_text(encoding="utf-8"))
+
+print("| Measure | Before | After |")
+print("|---|---:|---:|")
+print(f"| Source rows | {summary['input_rows']} | {summary['clean_rows']} analysis-ready |")
+print(
+    f"| Unique normalized identifiers | {summary['input_unique_identifiers']} "
+    f"| {summary['clean_unique_identifiers']} |"
+)
+print(
+    f"| Exact duplicate rows | {summary['exact_duplicate_rows_removed']} detected | 0 |"
+)
+print(
+    f"| Conflicting identifiers | "
+    f"{summary['conflicting_identifiers_quarantined']} detected | 0 retained |"
+)
+print(f"| Audit events | 0 | {summary['audit_events']} |")
+print(f"| Quarantined source rows | 0 | {summary['quarantined_rows']} |")
+```
+
+The clean output is smaller than the dirty input by design. “More data” is not
+automatically better when some rows are duplicated, contradictory, or
+uninterpretable.
+
+## 4. Which rules fired?
+
+```{python}
+#| label: findings
+#| output: asis
+
+print("| Rule | Audit events |")
+print("|---|---:|")
+for rule_id, count in summary["rules_triggered"].items():
+    rule_name = next(
+        rule["rule_name"] for rule in rules if rule["rule_id"] == rule_id
+    )
+    print(f"| `{rule_id}` — {rule_name} | {count} |")
+```
+
+One planted corruption can produce more than one observable audit event. For
+example, a conflicting identifier quarantines both source rows, while a safe
+normalization records the original and replacement values in one event.
+
+## 5. Inspect the audit trail
+
+```{python}
+#| label: audit-sample
+#| output: asis
+
+with (DATA_DIR / "audit_log.csv").open(newline="", encoding="utf-8") as stream:
+    audit = list(csv.DictReader(stream))
+
+selected_rules = {"R001", "R002", "R008", "R009", "R010", "R011"}
+examples = []
+seen = set()
+for event in audit:
+    if event["rule_id"] in selected_rules and event["rule_id"] not in seen:
+        examples.append(event)
+        seen.add(event["rule_id"])
+
+print("| Event | ID | Rule | Action | Original | New value |")
+print("|---|---|---|---|---|---|")
+for event in examples:
+    print(
+        f"| {event['event_id']} | `{event['participant_id']}` "
+        f"| {event['rule_id']} | {event['action']} "
+        f"| `{event['original_value']}` | `{event['new_value']}` |"
+    )
+```
+
+The audit log is not decorative metadata. It is the evidence needed to explain
+which cells changed, why they changed, and which source rows were withheld from
+analysis.
+
+## 6. Validate the analytical file
+
+```{python}
+#| label: validation
+#| output: asis
+
+with (DATA_DIR / "synthetic_health_registry_clean.csv").open(
+    newline="",
+    encoding="utf-8",
+) as stream:
+    clean_rows = list(csv.DictReader(stream))
+
+checks = summary["clean_validation"]
+assert all(checks.values())
+assert len(clean_rows) == summary["clean_rows"]
+
+print("| Validation check | Result |")
+print("|---|---|")
+for name, passed in checks.items():
+    print(f"| {name.replace('_', ' ').title()} | {'PASS' if passed else 'FAIL'} |")
+```
+
+Separate automated tests also verify generator determinism, planted-error
+coverage, canonical categories, unique identifiers, blood-pressure ordering,
+safe repairs, quarantine behavior, and consistency between the audit log and
+summary.
+
+```{python}
+#| label: automated-tests
+
+test_run = subprocess.run(
+    [
+        sys.executable,
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_health_data_workflow_doctor.py",
+        "-v",
+    ],
+    check=True,
+    capture_output=True,
+    text=True,
+)
+print(test_run.stderr.strip() or test_run.stdout.strip())
+```
+
+## 7. What this proves—and what it does not
+
+This example proves that a data-cleaning intervention can be:
+
+- deterministic;
+- governed by visible rules;
+- conservative about ambiguity;
+- traceable at the row and field level;
+- tested against known planted errors; and
+- regenerated from source code.
+
+It does not prove that these exact rules belong in every health-data project.
+A real deployment must define valid ranges, missingness policies, category
+mappings, duplicate resolution, privacy controls, and accountable human owners
+for the specific study and source systems.
+
+The practical lesson is simple:
+
+> Do not begin modeling when the dataset cannot yet explain what happened to
+> its own rows.
+
+## Human review and automation disclosure
+
+Generative AI was used to support the initial structure, synthetic-data
+generator, Python code drafting, validation tests, and language refinement.
+The reviewer independently verified the dataset, rules, code, outputs,
+interpretation, limitations, and references and remains responsible for this
+release. No patient or client data were used.

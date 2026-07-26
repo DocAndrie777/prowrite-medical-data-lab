@@ -1,0 +1,631 @@
+---
+title: "Why a p-value is not enough"
+subtitle: "A reproducible synthetic trial from data validation to risk difference"
+description: "A worked example showing how effect size, interval estimates, missing-outcome sensitivity, and simulation produce a more defensible interpretation than a significance threshold alone."
+date: 2026-08-01
+date-modified: 2026-08-01
+reviewed-date: ""
+draft: true
+categories:
+  - statistical inference
+  - reproducibility
+  - synthetic data
+  - medical research methods
+image-alt: "Synthetic risk estimates and confidence intervals for two study workflows."
+jupyter: python3
+---
+
+::: {.status-pending}
+**Prepublication status — Human review pending.** Material automation assisted this draft through initial structure, Python code drafting, and language refinement. It must remain excluded from the public site until Andrie Udal has executed the notebook, verified the data, code, outputs, interpretation, and references, revised the text as needed, and personally approved the final version.
+:::
+
+## The analytical question
+
+Suppose a synthetic parallel trial compares a standard follow-up workflow with a reminder bundle. The outcome is completion of a 30-day follow-up assessment.
+
+The practical question is not merely:
+
+> Did the p-value cross 0.05?
+
+It is:
+
+> Among all synthetically randomized participants, how much did the reminder bundle change the absolute probability of documented 30-day follow-up completion, how uncertain is that estimate, and how sensitive is it to missing outcomes?
+
+The primary estimand is the **risk difference**:
+
+$$
+\text{Risk difference} =
+P(Y=1 \mid \text{reminder bundle}) -
+P(Y=1 \mid \text{standard workflow})
+$$
+
+Positive values favor the reminder bundle. Because the example is synthetic, this quantity demonstrates a workflow; it is not an estimate of any real clinical or operational effect.
+
+::: {.callout-important}
+## Assumptions fixed before analysis
+
+- Parallel allocation with 160 synthetic participants per arm.
+- Binary outcome at 30 days.
+- Primary analysis includes everyone assigned to an arm.
+- An unobserved outcome is conservatively counted as incomplete.
+- Risk difference is the primary effect measure.
+- A 95% confidence interval describes compatible effect sizes under the stated method; it is not a probability that the fixed effect lies inside the observed interval.
+- The p-value is secondary and is not interpreted as a decision rule, truth probability, or measure of clinical importance.
+:::
+
+## 1. Data provenance
+
+No patient, client, hospital, or study data were used. The file was generated specifically for this educational notebook with Python's pseudorandom number generator, a fixed seed, balanced arm sizes, and prespecified generation rules.
+
+- [Download the synthetic dataset](../../data/synthetic_followup_trial.csv)
+- [Download the data dictionary](../../data/data_dictionary.csv)
+- Generation seed: `20260726`
+- Synthetic row prefix: `SYN`
+- License: CC0 1.0
+
+The generation code is separate from the analysis code so that a reviewer can inspect where the observations came from.
+
+```{python}
+#| label: environment
+#| output: asis
+
+import csv
+import hashlib
+import importlib.metadata
+import math
+import platform
+import random
+import statistics
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+from IPython.display import Markdown, SVG, display
+
+ROOT = Path.cwd()
+DATA_PATH = ROOT / "data" / "synthetic_followup_trial.csv"
+DICTIONARY_PATH = ROOT / "data" / "data_dictionary.csv"
+
+quarto_version = subprocess.run(
+    ["quarto", "--version"],
+    check=True,
+    capture_output=True,
+    text=True,
+).stdout.strip()
+
+print("| Component | Version |")
+print("|---|---|")
+print(f"| Quarto | {quarto_version} |")
+print(f"| Python | {platform.python_version()} |")
+print(f"| Jupyter | {importlib.metadata.version('jupyter')} |")
+print("| Analysis packages | Python standard library only |")
+```
+
+## 2. Data dictionary
+
+```{python}
+#| label: data-dictionary
+#| output: asis
+
+with DICTIONARY_PATH.open(newline="", encoding="utf-8") as stream:
+    dictionary_rows = list(csv.DictReader(stream))
+
+print("| Variable | Type | Allowed values | Missing? | Definition |")
+print("|---|---|---|---|---|")
+for row in dictionary_rows:
+    values = row["allowed_values"].replace("|", "or")
+    print(
+        f"| `{row['variable']}` | {row['type']} | {values} | "
+        f"{row['missing_allowed']} | {row['definition']} |"
+    )
+```
+
+The binary `sex_at_baseline` variable is intentionally simplified for this teaching dataset. It should not be treated as a general data model for sex or gender in real research.
+
+## 3. Load and validate before testing
+
+```{python}
+#| label: load-data
+
+with DATA_PATH.open(newline="", encoding="utf-8") as stream:
+    rows = list(csv.DictReader(stream))
+
+for row in rows:
+    row["age_years"] = int(row["age_years"])
+    row["baseline_comorbidity"] = int(row["baseline_comorbidity"])
+    row["followup_complete_30d"] = (
+        None
+        if row["followup_complete_30d"] == ""
+        else int(row["followup_complete_30d"])
+    )
+
+len(rows)
+```
+
+The validation rules are explicit and stop execution when a condition fails.
+
+```{python}
+#| label: validation
+#| output: asis
+
+expected_columns = {
+    "participant_id",
+    "study_arm",
+    "age_years",
+    "sex_at_baseline",
+    "baseline_comorbidity",
+    "followup_complete_30d",
+}
+allowed_arms = {"standard_workflow", "reminder_bundle"}
+allowed_sex = {"female", "male"}
+
+assert len(rows) == 320
+assert set(rows[0]) == expected_columns
+assert len({row["participant_id"] for row in rows}) == len(rows)
+assert all(row["participant_id"].startswith("SYN") for row in rows)
+assert all(row["study_arm"] in allowed_arms for row in rows)
+assert all(18 <= row["age_years"] <= 80 for row in rows)
+assert all(row["sex_at_baseline"] in allowed_sex for row in rows)
+assert all(row["baseline_comorbidity"] in {0, 1} for row in rows)
+assert all(row["followup_complete_30d"] in {None, 0, 1} for row in rows)
+
+arm_counts = Counter(row["study_arm"] for row in rows)
+assert arm_counts == {"standard_workflow": 160, "reminder_bundle": 160}
+
+data_sha256 = hashlib.sha256(DATA_PATH.read_bytes()).hexdigest()
+
+print("| Validation item | Result |")
+print("|---|---:|")
+print(f"| Rows | {len(rows)} |")
+print(f"| Unique synthetic identifiers | {len(set(row['participant_id'] for row in rows))} |")
+print(f"| Standard-workflow allocation | {arm_counts['standard_workflow']} |")
+print(f"| Reminder-bundle allocation | {arm_counts['reminder_bundle']} |")
+print("| Schema and permitted values | PASS |")
+print(f"| Data SHA-256 | `{data_sha256}` |")
+```
+
+## 4. Diagnostics before the outcome comparison
+
+Balanced allocation does not guarantee that every baseline characteristic is identical in a finite sample. Standardized mean differences (SMDs) make any accidental imbalance visible without using baseline significance tests.
+
+```{python}
+#| label: diagnostics
+#| output: asis
+
+def by_arm(arm):
+    return [row for row in rows if row["study_arm"] == arm]
+
+
+standard = by_arm("standard_workflow")
+reminder = by_arm("reminder_bundle")
+
+
+def mean(values):
+    return statistics.fmean(values)
+
+
+def pooled_sd(values_a, values_b):
+    variance = (
+        (len(values_a) - 1) * statistics.variance(values_a)
+        + (len(values_b) - 1) * statistics.variance(values_b)
+    ) / (len(values_a) + len(values_b) - 2)
+    return math.sqrt(variance)
+
+
+def continuous_smd(values_a, values_b):
+    return (mean(values_a) - mean(values_b)) / pooled_sd(values_a, values_b)
+
+
+def binary_smd(values_a, values_b):
+    p_a, p_b = mean(values_a), mean(values_b)
+    pooled = (p_a + p_b) / 2
+    return (p_a - p_b) / math.sqrt(pooled * (1 - pooled))
+
+
+diagnostics = [
+    (
+        "Age, years",
+        mean([row["age_years"] for row in standard]),
+        mean([row["age_years"] for row in reminder]),
+        continuous_smd(
+            [row["age_years"] for row in standard],
+            [row["age_years"] for row in reminder],
+        ),
+    ),
+    (
+        "Female, proportion",
+        mean([row["sex_at_baseline"] == "female" for row in standard]),
+        mean([row["sex_at_baseline"] == "female" for row in reminder]),
+        binary_smd(
+            [row["sex_at_baseline"] == "female" for row in standard],
+            [row["sex_at_baseline"] == "female" for row in reminder],
+        ),
+    ),
+    (
+        "Baseline comorbidity, proportion",
+        mean([row["baseline_comorbidity"] for row in standard]),
+        mean([row["baseline_comorbidity"] for row in reminder]),
+        binary_smd(
+            [row["baseline_comorbidity"] for row in standard],
+            [row["baseline_comorbidity"] for row in reminder],
+        ),
+    ),
+]
+
+print("| Diagnostic | Standard workflow | Reminder bundle | SMD |")
+print("|---|---:|---:|---:|")
+for label, value_standard, value_reminder, smd in diagnostics:
+    print(f"| {label} | {value_standard:.3f} | {value_reminder:.3f} | {smd:.3f} |")
+```
+
+Missing outcome status is also shown by arm before any missing-data rule is applied.
+
+```{python}
+#| label: missingness
+#| output: asis
+
+def missing_summary(arm_rows):
+    missing = sum(row["followup_complete_30d"] is None for row in arm_rows)
+    return missing, missing / len(arm_rows)
+
+
+print("| Arm | Missing outcomes | Proportion missing |")
+print("|---|---:|---:|")
+for label, arm_rows in [
+    ("Standard workflow", standard),
+    ("Reminder bundle", reminder),
+]:
+    count, proportion = missing_summary(arm_rows)
+    print(f"| {label} | {count} | {proportion:.1%} |")
+```
+
+An SMD is a diagnostic, not a universal pass/fail test. In a real randomized study, a large imbalance would prompt examination of the randomization process, chance imbalance, and any prespecified adjustment strategy; it would not justify silently changing the analysis after seeing the outcome.
+
+## 5. Estimate the effect and its uncertainty
+
+The primary calculation treats an unobserved outcome as incomplete and keeps all 160 assigned participants in each denominator.
+
+For each risk, the notebook uses a Wilson score interval. The risk-difference interval uses Newcombe's square-and-add score construction, combining the relevant Wilson deviations from the two independent proportions. The method avoids several weaknesses of a simple Wald interval for two proportions.
+
+```{python}
+#| label: functions
+
+Z_975 = statistics.NormalDist().inv_cdf(0.975)
+
+
+def wilson_interval(events, total, z=Z_975):
+    p = events / total
+    denominator = 1 + z**2 / total
+    center = (p + z**2 / (2 * total)) / denominator
+    half_width = (
+        z
+        * math.sqrt(p * (1 - p) / total + z**2 / (4 * total**2))
+        / denominator
+    )
+    return center - half_width, center + half_width
+
+
+def two_proportion_summary(rows_a, rows_b, missing_as_zero=True):
+    def events_and_total(arm_rows):
+        if missing_as_zero:
+            values = [
+                0 if row["followup_complete_30d"] is None
+                else row["followup_complete_30d"]
+                for row in arm_rows
+            ]
+        else:
+            values = [
+                row["followup_complete_30d"]
+                for row in arm_rows
+                if row["followup_complete_30d"] is not None
+            ]
+        return sum(values), len(values)
+
+    events_a, total_a = events_and_total(rows_a)
+    events_b, total_b = events_and_total(rows_b)
+    risk_a, risk_b = events_a / total_a, events_b / total_b
+    interval_a = wilson_interval(events_a, total_a)
+    interval_b = wilson_interval(events_b, total_b)
+    difference = risk_b - risk_a
+    difference_interval = (
+        difference
+        - math.sqrt(
+            (risk_b - interval_b[0]) ** 2
+            + (interval_a[1] - risk_a) ** 2
+        ),
+        difference
+        + math.sqrt(
+            (interval_b[1] - risk_b) ** 2
+            + (risk_a - interval_a[0]) ** 2
+        ),
+    )
+
+    pooled = (events_a + events_b) / (total_a + total_b)
+    standard_error_null = math.sqrt(
+        pooled * (1 - pooled) * (1 / total_a + 1 / total_b)
+    )
+    z_statistic = difference / standard_error_null
+    p_value = math.erfc(abs(z_statistic) / math.sqrt(2))
+
+    risk_ratio = risk_b / risk_a
+    log_rr_se = math.sqrt(
+        1 / events_b - 1 / total_b + 1 / events_a - 1 / total_a
+    )
+    risk_ratio_interval = (
+        math.exp(math.log(risk_ratio) - Z_975 * log_rr_se),
+        math.exp(math.log(risk_ratio) + Z_975 * log_rr_se),
+    )
+
+    return {
+        "events_a": events_a,
+        "total_a": total_a,
+        "events_b": events_b,
+        "total_b": total_b,
+        "risk_a": risk_a,
+        "risk_b": risk_b,
+        "risk_a_interval": interval_a,
+        "risk_b_interval": interval_b,
+        "risk_difference": difference,
+        "risk_difference_interval": difference_interval,
+        "risk_ratio": risk_ratio,
+        "risk_ratio_interval": risk_ratio_interval,
+        "p_value": p_value,
+    }
+```
+
+```{python}
+#| label: primary-results
+#| output: asis
+
+primary = two_proportion_summary(standard, reminder, missing_as_zero=True)
+
+print("| Measure | Estimate | 95% confidence interval |")
+print("|---|---:|---:|")
+print(
+    f"| Standard-workflow completion | {primary['risk_a']:.1%} | "
+    f"{primary['risk_a_interval'][0]:.1%} to {primary['risk_a_interval'][1]:.1%} |"
+)
+print(
+    f"| Reminder-bundle completion | {primary['risk_b']:.1%} | "
+    f"{primary['risk_b_interval'][0]:.1%} to {primary['risk_b_interval'][1]:.1%} |"
+)
+print(
+    f"| Risk difference | {primary['risk_difference']:+.1%} | "
+    f"{primary['risk_difference_interval'][0]:+.1%} to "
+    f"{primary['risk_difference_interval'][1]:+.1%} |"
+)
+print(
+    f"| Risk ratio | {primary['risk_ratio']:.2f} | "
+    f"{primary['risk_ratio_interval'][0]:.2f} to "
+    f"{primary['risk_ratio_interval'][1]:.2f} |"
+)
+print(f"| Two-sided p-value | {primary['p_value']:.3f} | — |")
+```
+
+```{python}
+#| label: primary-interpretation
+#| echo: false
+
+rd = primary["risk_difference"]
+rd_low, rd_high = primary["risk_difference_interval"]
+p_value = primary["p_value"]
+
+display(
+    Markdown(
+        f"""
+The synthetic reminder bundle produced an absolute completion difference of
+**{rd:+.1%}**. Under the stated interval method, effects from
+**{rd_low:+.1%} to {rd_high:+.1%}** remain compatible with these synthetic
+data. The two-sided p-value is **{p_value:.3f}**, but that number does not show
+the magnitude, precision, practical importance, data quality, or external
+validity of the result.
+"""
+    )
+)
+```
+
+## 6. Sensitivity to the missing-outcome rule
+
+A complete-case analysis removes participants whose outcome is unobserved. That changes the estimand and can be biased when missingness is related to outcome. It is shown here only as a transparent sensitivity analysis, not as a replacement for a prespecified missing-data strategy.
+
+```{python}
+#| label: sensitivity
+#| output: asis
+
+complete_case = two_proportion_summary(
+    standard,
+    reminder,
+    missing_as_zero=False,
+)
+
+print("| Analysis | Standard denominator | Reminder denominator | Risk difference | 95% CI |")
+print("|---|---:|---:|---:|---:|")
+print(
+    f"| Primary: missing = incomplete | {primary['total_a']} | "
+    f"{primary['total_b']} | {primary['risk_difference']:+.1%} | "
+    f"{primary['risk_difference_interval'][0]:+.1%} to "
+    f"{primary['risk_difference_interval'][1]:+.1%} |"
+)
+print(
+    f"| Complete cases only | {complete_case['total_a']} | "
+    f"{complete_case['total_b']} | {complete_case['risk_difference']:+.1%} | "
+    f"{complete_case['risk_difference_interval'][0]:+.1%} to "
+    f"{complete_case['risk_difference_interval'][1]:+.1%} |"
+)
+```
+
+If the interpretation changes materially across defensible missing-data rules, the manuscript should say so. A single favorable analysis should not hide that instability.
+
+## 7. Why the same design can produce different p-values
+
+The next simulation repeats 5,000 trials with 160 participants per arm and fixed underlying completion probabilities of 0.66 and 0.76. It isolates sampling variation; it does not reproduce the age, comorbidity, or missingness rules used in the teaching dataset.
+
+```{python}
+#| label: simulation
+#| output: asis
+
+simulation_rng = random.Random(20260801)
+simulation_runs = 5_000
+simulated_differences = []
+simulated_p_values = []
+
+for _ in range(simulation_runs):
+    events_standard = sum(
+        simulation_rng.random() < 0.66 for _ in range(160)
+    )
+    events_reminder = sum(
+        simulation_rng.random() < 0.76 for _ in range(160)
+    )
+    risk_standard = events_standard / 160
+    risk_reminder = events_reminder / 160
+    difference = risk_reminder - risk_standard
+    pooled = (events_standard + events_reminder) / 320
+    standard_error_null = math.sqrt(pooled * (1 - pooled) * (2 / 160))
+    z_statistic = difference / standard_error_null
+    p_value = math.erfc(abs(z_statistic) / math.sqrt(2))
+    simulated_differences.append(difference)
+    simulated_p_values.append(p_value)
+
+ordered = sorted(simulated_differences)
+
+
+def quantile(values, probability):
+    position = (len(values) - 1) * probability
+    lower = math.floor(position)
+    upper = math.ceil(position)
+    if lower == upper:
+        return values[lower]
+    weight = position - lower
+    return values[lower] * (1 - weight) + values[upper] * weight
+
+
+threshold_rate = mean([value < 0.05 for value in simulated_p_values])
+
+print("| Simulation result | Value |")
+print("|---|---:|")
+print(f"| Repetitions | {simulation_runs:,} |")
+print(f"| Median estimated risk difference | {statistics.median(ordered):+.1%} |")
+print(
+    f"| Middle 95% of estimated differences | "
+    f"{quantile(ordered, 0.025):+.1%} to {quantile(ordered, 0.975):+.1%} |"
+)
+print(f"| Runs with p < 0.05 | {threshold_rate:.1%} |")
+print(f"| Runs with p ≥ 0.05 | {1 - threshold_rate:.1%} |")
+```
+
+```{python}
+#| label: simulation-figure
+#| echo: false
+
+minimum, maximum = -0.10, 0.30
+bin_count = 32
+bin_width = (maximum - minimum) / bin_count
+counts = [0] * bin_count
+
+for value in simulated_differences:
+    index = int((value - minimum) / bin_width)
+    index = min(bin_count - 1, max(0, index))
+    counts[index] += 1
+
+width, height = 760, 390
+left, right, top, bottom = 74, 28, 34, 62
+plot_width = width - left - right
+plot_height = height - top - bottom
+maximum_count = max(counts)
+
+bars = []
+for index, count in enumerate(counts):
+    x = left + index * plot_width / bin_count
+    bar_width = plot_width / bin_count - 2
+    bar_height = (count / maximum_count) * plot_height
+    y = top + plot_height - bar_height
+    bars.append(
+        f'<rect x="{x:.1f}" y="{y:.1f}" width="{bar_width:.1f}" '
+        f'height="{bar_height:.1f}" fill="#0f7c82" opacity="0.86"/>'
+    )
+
+ticks = []
+for tick in [-0.10, 0.00, 0.10, 0.20, 0.30]:
+    x = left + (tick - minimum) / (maximum - minimum) * plot_width
+    ticks.append(
+        f'<line x1="{x:.1f}" y1="{top + plot_height}" x2="{x:.1f}" '
+        f'y2="{top + plot_height + 6}" stroke="#243746"/>'
+        f'<text x="{x:.1f}" y="{height - 27}" text-anchor="middle" '
+        f'font-size="13" fill="#243746">{tick:+.0%}</text>'
+    )
+
+true_x = left + (0.10 - minimum) / (maximum - minimum) * plot_width
+svg = f"""
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img"
+     aria-label="Distribution of risk differences from 5000 synthetic trials">
+  <rect width="{width}" height="{height}" fill="white"/>
+  <text x="{left}" y="22" font-size="17" font-weight="700" fill="#123047">
+    Sampling variation across 5,000 synthetic trials
+  </text>
+  {''.join(bars)}
+  <line x1="{true_x:.1f}" y1="{top}" x2="{true_x:.1f}"
+        y2="{top + plot_height}" stroke="#b34a3c" stroke-width="3"
+        stroke-dasharray="7 5"/>
+  <text x="{true_x + 8:.1f}" y="{top + 18}" font-size="13" fill="#8b352c">
+    Generating difference: +10 percentage points
+  </text>
+  <line x1="{left}" y1="{top + plot_height}" x2="{left + plot_width}"
+        y2="{top + plot_height}" stroke="#243746"/>
+  {''.join(ticks)}
+  <text x="{left + plot_width / 2:.1f}" y="{height - 6}" text-anchor="middle"
+        font-size="14" fill="#243746">Estimated absolute risk difference</text>
+</svg>
+"""
+
+display(SVG(svg))
+```
+
+The generating probabilities remain fixed in every run, yet the estimated effect and p-value move because the samples change. A threshold therefore cannot substitute for the effect estimate, interval, design, missing-data assessment, or clinical judgment.
+
+## 8. What a medical researcher should report
+
+A defensible short report for this synthetic example would include:
+
+1. The prespecified estimand and missing-outcome rule.
+2. Events and denominators in both arms.
+3. The absolute risks and absolute risk difference with interval estimates.
+4. A relative measure when it aids interpretation.
+5. The p-value as a secondary compatibility measure, not a verdict.
+6. Baseline and missingness diagnostics.
+7. The complete-case sensitivity result and why it differs from the primary rule.
+8. A clear statement that the data are synthetic and cannot support clinical conclusions.
+
+## Limitations
+
+- The observations were generated, not collected.
+- The generation model is intentionally simple and does not represent a clinical data-generating process.
+- The interval calculations do not account for clustering, stratification, covariate adjustment, repeated measures, multiplicity, or a complex missing-data model.
+- Counting missing outcomes as incomplete may be conservative in some settings and biased in others.
+- The simulation uses fixed binary probabilities and omits the additional variables in the teaching dataset.
+- Statistical compatibility does not establish clinical importance, causality outside the specified design, generalizability, or implementation value.
+
+## Reproducibility record
+
+Run from the repository root:
+
+```bash
+python3 scripts/generate_synthetic_trial.py
+python3 scripts/verify_reproducibility.py
+python3 scripts/check_release_metadata.py
+quarto render --profile review
+```
+
+The automated workflow regenerates the CSV files and fails if the committed data differ. See [Reproduce a notebook](../../reproducibility.qmd) for the complete environment and publication procedure.
+
+## References
+
+1. Wasserstein RL, Lazar NA. The ASA's statement on p-values: context, process, and purpose. *The American Statistician*. 2016;70(2):129-133. [doi:10.1080/00031305.2016.1154108](https://doi.org/10.1080/00031305.2016.1154108)
+2. Newcombe RG. Interval estimation for the difference between independent proportions: comparison of eleven methods. *Statistics in Medicine*. 1998;17(8):873-890. [doi:10.1002/(SICI)1097-0258(19980430)17:8%3C873::AID-SIM779%3E3.0.CO;2-I](https://doi.org/10.1002/(SICI)1097-0258(19980430)17:8%3C873::AID-SIM779%3E3.0.CO;2-I)
+3. National Institutes of Health. [Data Management and Sharing Policy overview](https://www.grants.nih.gov/policy-and-compliance/policy-topics/sharing-policies/dms/policy-overview). Accessed 26 July 2026.
+4. Quarto. [Publishing to GitHub Pages](https://quarto.org/docs/publishing/github-pages.html). Accessed 26 July 2026.
+
+## Draft disclosure
+
+Material automation assisted this draft through initial structure, code drafting, and language refinement. The notebook is not approved for publication. The final disclosure must truthfully describe the assistance retained in the approved version, and the named human reviewer must independently verify the claims, code, outputs, references, and interpretation before release.
+
+*Educational research example only. No patient or client data were used.*

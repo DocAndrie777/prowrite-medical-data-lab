@@ -1,0 +1,44 @@
+---
+title: "About the Data Lab"
+description: "Scope, authorship, data governance, and correction standards."
+---
+
+## Purpose
+
+The ProWrite Medical Data Lab provides inspectable proof of data-science practice through reproducible analyses, simulations, charts, model checks, and methods explanations. It supports medical students, residents, fellows, faculty researchers, research coordinators, and institutional teams who need to understand why an analysis is defensible.
+
+## Editorial responsibility
+
+No notebook is released merely because a weekly deadline exists. The named human reviewer must execute the code, verify the outputs and references, evaluate the scientific language, confirm the data provenance, and approve the final version.
+
+The public credit used after that review is:
+
+> Reviewed and approved by Andrie Udal, PhD, MSHDS<br>
+> Healthcare Data Science Lead, ProWrite Medical Research Support
+
+AI tools are not authors. Material assistance is disclosed in the notebook, and responsibility remains with the named human reviewer.
+
+## Data and privacy
+
+Allowed data:
+
+- Deterministically generated synthetic data
+- Public data with a documented license and source
+- Properly de-identified data whose release is authorized
+
+Prohibited data:
+
+- Client datasets or confidential codebooks
+- Patient-level identifiers or re-identification keys
+- Institutional information without authority
+- Fabricated outcomes presented as real observations
+
+Synthetic examples are educational demonstrations. They do not estimate real clinical effects or describe a real institution, study, patient group, service, or outcome.
+
+## Corrections
+
+Material errors are corrected promptly. The original publication date remains visible, the material update date changes, and a correction note explains any change that could affect interpretation. Major conclusions are not silently replaced.
+
+## Educational limitation
+
+The Data Lab provides research education, not individual medical advice, institutional approval, ethics clearance, statistical certification, or a guarantee of publication or research success.

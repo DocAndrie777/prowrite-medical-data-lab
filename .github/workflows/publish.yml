@@ -1,0 +1,63 @@
+name: Publish Data Lab
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Detect completed one-time Pages setup
+        id: release
+        shell: bash
+        run: |
+          if [[ -f .publish-ready ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Publishing is guarded until .publish-ready is committed."
+          fi
+
+      - name: Set up Quarto
+        if: steps.release.outputs.enabled == 'true'
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.9.38
+
+      - name: Set up Python
+        if: steps.release.outputs.enabled == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install notebook runtime
+        if: steps.release.outputs.enabled == 'true'
+        run: python -m pip install -r requirements.txt
+
+      - name: Regenerate and validate
+        if: steps.release.outputs.enabled == 'true'
+        run: |
+          python scripts/generate_synthetic_trial.py
+          python scripts/generate_workflow_doctor_data.py
+          python scripts/health_data_workflow_doctor.py
+          git diff --exit-code -- data/
+          python scripts/verify_reproducibility.py
+          python -m unittest discover -s tests -v
+          python scripts/check_release_metadata.py
+
+      - name: Render and publish production site
+        if: steps.release.outputs.enabled == 'true'
+        uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

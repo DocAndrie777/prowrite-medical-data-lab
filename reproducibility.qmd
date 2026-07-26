@@ -1,0 +1,55 @@
+---
+title: "Reproduce a notebook"
+description: "How to regenerate the synthetic data, validate the files, and render the site."
+---
+
+## Tested environment
+
+- Quarto: 1.9.38
+- Python: 3.12
+- Notebook runtime: `jupyter==1.1.1`
+- Analysis dependencies: Python standard library only
+
+The deliberately small dependency surface makes long-term reproduction easier.
+
+## Rebuild from source
+
+From the repository root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install --upgrade pip
+python3 -m pip install -r requirements.txt
+python3 scripts/generate_synthetic_trial.py
+python3 scripts/verify_reproducibility.py
+python3 scripts/check_release_metadata.py
+quarto render --profile review
+python3 scripts/check_rendered_site.py _review-site
+```
+
+The generator uses a fixed seed and stable CSV formatting. `verify_reproducibility.py` rebuilds the expected bytes in memory, compares them with the committed data, and then checks the schema, permitted values, arm counts, and identifier uniqueness.
+
+## Production publication
+
+The production configuration excludes every notebook with `draft: true`. A GitHub Action:
+
+1. Installs the pinned Quarto and Python versions.
+2. Regenerates the synthetic files.
+3. Fails if the committed data differ from the deterministic output.
+4. Runs the data and release-metadata checks.
+5. Renders and publishes to the `gh-pages` branch only when `.publish-ready` exists.
+
+This publication path follows Quarto's [GitHub Pages documentation](https://quarto.org/docs/publishing/github-pages.html).
+
+## Reproducibility is not external validity
+
+Reproduction answers, “Can the stated code recreate the stated output from the stated data and environment?” It does not show that:
+
+- the assumptions fit a real clinical setting;
+- the synthetic effect exists in any population;
+- the design eliminates all bias;
+- the code is appropriate for a different estimand; or
+- a result is clinically important.
+
+Those remain scientific and contextual judgments.

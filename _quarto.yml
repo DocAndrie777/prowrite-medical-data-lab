@@ -1,0 +1,53 @@
+project:
+  type: website
+  output-dir: _site
+  execute-dir: project
+  render:
+    - index.qmd
+    - about.qmd
+    - reproducibility.qmd
+    - posts/**/*.qmd
+  resources:
+    - data/**
+
+website:
+  title: "ProWrite Medical Data Lab"
+  description: "Reproducible medical data-science notebooks using synthetic or authorized data."
+  favicon: assets/favicon-32x32.png
+  draft-mode: gone
+  navbar:
+    background: "#123047"
+    foreground: "#ffffff"
+    left:
+      - href: index.qmd
+        text: Notebooks
+      - href: reproducibility.qmd
+        text: Reproduce
+      - href: about.qmd
+        text: About
+    right:
+      - href: https://prowrite.us/insights/defensible-medical-research/
+        text: ProWrite Insights
+  page-footer:
+    left: "ProWrite Medical Research Support"
+    right: "Educational examples; not individual medical advice."
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    code-fold: show
+    code-overflow: wrap
+    anchor-sections: true
+    link-external-newwindow: true
+
+execute:
+  echo: true
+  warning: false
+  error: false
+  cache: false
+
+lang: en

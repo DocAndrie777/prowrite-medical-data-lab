@@ -1,0 +1,11 @@
+source_row,participant_id,visit_date,age_years,sex_at_baseline,region,systolic_bp,diastolic_bp,smoking_status,has_diabetes,followup_status,quarantine_reasons
+8,HWD0007,2026-03-29,64,male,Visayas,136,85,never,0,completed,R002: conflicting duplicate
+22,HWD0021,02/03/2026,48,male,Visayas,114,79,never,0,completed,R010: visit_date is ambiguous
+28,HWD0027,2026-05-20,,female,Luzon,134,62,never,1,completed,R003: age_years is required
+32,HWD0031,2026-03-07,47,female,Luzon,one twenty,70,current,0,completed,R006: systolic_bp is not an integer
+40,HWD0039,2026-02-19,78,female,Mindanao,'=120+5,71,never,0,completed,R009: systolic_bp contains a spreadsheet token
+55,HWD0054,2026-03-28,9,male,Luzon,110,84,current,0,pending,R007: age_years outside 18-90
+60,HWD0059,2026-05-25,38,female,Visayas,280,71,never,0,completed,R007: systolic_bp outside 70-250
+91,HWD0090,2026-06-04,39,female,Visayas,129,70,never,0,completed,R002: conflicting duplicate
+123,HWD0007,2026-03-29,64,male,Visayas,161,85,never,0,completed,R002: conflicting duplicate
+124,HWD0090,2026-06-04,39,female,Visayas,129,70,never,0,pending,R002: conflicting duplicate

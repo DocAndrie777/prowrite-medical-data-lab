@@ -1,0 +1,43 @@
+{
+  "actions": {
+    "duplicate_removed": 1,
+    "normalized": 13,
+    "quarantined": 8,
+    "repaired": 1
+  },
+  "audit_events": 23,
+  "clean_rows": 112,
+  "clean_unique_identifiers": 112,
+  "clean_validation": {
+    "blood_pressure_ordered": true,
+    "canonical_categories": true,
+    "required_values_present": true,
+    "unique_identifiers": true
+  },
+  "conflicting_identifiers_quarantined": 2,
+  "dataset": "synthetic_health_registry",
+  "exact_duplicate_rows_removed": 1,
+  "input_rows": 123,
+  "input_unique_identifiers": 120,
+  "quarantined_rows": 10,
+  "rules_triggered": {
+    "R001": 1,
+    "R002": 2,
+    "R003": 1,
+    "R004": 6,
+    "R005": 2,
+    "R006": 3,
+    "R007": 2,
+    "R008": 1,
+    "R009": 1,
+    "R010": 2,
+    "R011": 1,
+    "R012": 1
+  },
+  "severities": {
+    "critical": 8,
+    "info": 2,
+    "warning": 13
+  },
+  "synthetic_only": true
+}

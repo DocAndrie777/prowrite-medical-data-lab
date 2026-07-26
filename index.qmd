@@ -1,0 +1,31 @@
+---
+title: "Notebooks"
+page-layout: full
+listing:
+  contents: posts
+  sort: "date desc"
+  type: default
+  categories: true
+---
+
+::: {.lab-hero}
+# Inspect the reasoning, not just the result.
+
+The ProWrite Medical Data Lab publishes reproducible medical data-science examples with visible assumptions, code, diagnostics, synthetic or authorized data, and practical interpretation.
+
+[Read the reproducibility standard](reproducibility.qmd)
+:::
+
+## What each notebook must prove
+
+Every release begins with an analytical question, defines the quantity being estimated, validates its data, exposes the code, reports uncertainty, checks relevant diagnostics, and states what the result cannot establish.
+
+The Data Lab supports the complete educational articles on [ProWrite Medical Research Insights](https://prowrite.us/knowledge/). It is not a repository for client data, confidential materials, or undisclosed analyses.
+
+::: {.callout-note}
+## Release cadence
+
+One substantial technical notebook is planned each week. A daily article links here only when code, synthetic data, or a worked example materially improves the reader's understanding.
+:::
+
+## Latest technical notebooks

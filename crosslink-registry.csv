@@ -1,0 +1,5 @@
+source_channel,source_asset,source_url,target_notebook,target_url,status,anchor_or_cta,verified_date
+ProWrite website,prowrite-workspace/articles/2026-07-26-defensible-medical-research.md,https://prowrite.us/insights/defensible-medical-research/,Why a p-value is not enough,,WAITING_FOR_APPROVAL_AND_PUBLIC_URL,See the reproducible synthetic worked example,
+Facebook Page,prowrite-workspace/Prowrite 7 Channels/Facebook Page/2026-07-27-defensible-medical-research-facebook-post.md,,Why a p-value is not enough,,OPTIONAL_AFTER_PUBLICATION,Worked example and synthetic data,
+LinkedIn Personal,prowrite-workspace/Prowrite 7 Channels/LinkedIn Personal/2026-07-27-defensible-medical-research-profile-post.md,,Why a p-value is not enough,,OPTIONAL_AFTER_PUBLICATION,Inspect the code and synthetic example,
+LinkedIn Company Page,prowrite-workspace/Prowrite 7 Channels/LinkedIn Company Page/2026-07-26-defensible-medical-research-company-post.md,,Why a p-value is not enough,,OPTIONAL_AFTER_PUBLICATION,Public technical proof,
