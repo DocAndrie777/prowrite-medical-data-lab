@@ -6,6 +6,8 @@
 - Review date: 2026-07-26
 - Decision: Approved for public GitHub source release
 - Data classification: Fully synthetic; no patient or client data
+- Release commit: `3540274a0f5b2835b3278350f5f1ea0b17bace64`
+- Validation run: <https://github.com/DocAndrie777/prowrite-medical-data-lab/actions/runs/30198371351>
 
 ## Recorded approval
 

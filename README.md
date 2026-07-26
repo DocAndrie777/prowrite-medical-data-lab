@@ -1,5 +1,7 @@
 # ProWrite Medical Data Lab
 
+[![Validate Data Lab](https://github.com/DocAndrie777/prowrite-medical-data-lab/actions/workflows/validate.yml/badge.svg)](https://github.com/DocAndrie777/prowrite-medical-data-lab/actions/workflows/validate.yml)
+
 This directory is the publication-ready source for Channel 6 of the ProWrite Seven-Channel Medical Research Publishing System: a Quarto website deployed through GitHub Pages.
 
 ## Current release state

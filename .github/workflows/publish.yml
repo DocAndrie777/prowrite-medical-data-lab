@@ -13,7 +13,7 @@ jobs:
       contents: write
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Detect completed one-time Pages setup
         id: release
@@ -34,7 +34,7 @@ jobs:
 
       - name: Set up Python
         if: steps.release.outputs.enabled == 'true'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
